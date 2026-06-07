@@ -1,0 +1,1 @@
+export { ADMIN } from '@fatnet/shared-schemas/endpoints/admin';

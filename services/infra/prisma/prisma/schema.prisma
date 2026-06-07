@@ -1,0 +1,187 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id         String   @id @default(uuid())
+  provider   String   @default("github")
+  providerId String   @map("provider_id")
+  email      String   @unique
+  name       String
+  avatarUrl  String   @map("avatar_url")
+  role       String   @default("user")
+  status     String   @default("active")
+  createdAt  DateTime @default(now()) @map("created_at")
+  updatedAt  DateTime @updatedAt @map("updated_at")
+
+  conversations    Conversation[]
+  userModelConfigs UserModelConfig[]
+
+  @@unique([provider, providerId])
+  @@map("users")
+}
+
+model UserModelConfig {
+  id             String   @id @default(uuid())
+  userId         String   @map("user_id")
+  provider       String
+  apiKeyEnc      String   @map("api_key_enc")
+  baseUrl        String   @map("base_url")
+  modelName      String   @map("model_name")
+  contextTokens  Int?     @map("context_tokens")
+  supportsVision Boolean  @default(false) @map("supports_vision")
+  label          String?
+  isActive       Boolean  @default(true) @map("is_active")
+  isDefault      Boolean  @default(false) @map("is_default")
+  createdAt      DateTime @default(now()) @map("created_at")
+  updatedAt      DateTime @updatedAt @map("updated_at")
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, createdAt(sort: Desc)])
+  @@map("user_model_configs")
+}
+
+// ── 统一提示词注册表 ──
+model PromptRegistry {
+  id          String   @id @default(uuid())
+  key         String   @unique
+  type        String   @default("CUSTOM")
+  name        String
+  content     String   @db.Text
+  variables   Json?
+  version     Int      @default(1)
+  scope       String   @default("GLOBAL")
+  appId       String?  @map("app_id")
+  visibility  String   @default("ADMIN")
+  isActive    Boolean  @default(true) @map("is_active")
+  sortOrder   Int      @default(0) @map("sort_order")
+  description String?  @db.Text
+  createdBy   String?  @map("created_by")
+  createdAt   DateTime @default(now()) @map("created_at")
+  updatedAt   DateTime @updatedAt @map("updated_at")
+
+  versions PromptRegistryVersion[]
+
+  @@index([type, isActive])
+  @@index([scope, appId])
+  @@map("prompt_registries")
+}
+
+model PromptRegistryVersion {
+  id         String         @id @default(uuid())
+  registryId String         @map("registry_id")
+  registry   PromptRegistry @relation(fields: [registryId], references: [id], onDelete: Cascade)
+  content    String         @db.Text
+  version    Int
+  changeNote String?        @map("change_note")
+  createdBy  String?        @map("created_by")
+  createdAt  DateTime       @default(now()) @map("created_at")
+
+  @@index([registryId])
+  @@map("prompt_registry_versions")
+}
+
+model ModelConfig {
+  id             String   @id @default(uuid())
+  provider       String
+  apiKeyEnc      String   @map("api_key_enc")
+  baseUrl        String   @map("base_url")
+  modelName      String   @map("model_name")
+  contextTokens  Int?     @map("context_tokens")
+  supportsVision Boolean  @default(false) @map("supports_vision")
+  isActive       Boolean  @default(true) @map("is_active")
+  createdAt      DateTime @default(now()) @map("created_at")
+  updatedAt      DateTime @updatedAt @map("updated_at")
+
+  @@map("model_configs")
+}
+
+model Conversation {
+  id               String    @id @default(uuid())
+  title            String    @default("新对话")
+  userId           String    @map("user_id")
+  modelConfigId    String?   @map("model_config_id")
+  summary          String?   @db.Text
+  summaryMessageId String?   @map("summary_message_id")
+  pinned           Boolean   @default(false)
+  createdAt        DateTime  @default(now()) @map("created_at")
+  updatedAt        DateTime  @updatedAt @map("updated_at")
+
+  user     User     @relation(fields: [userId], references: [id])
+  messages Message[]
+
+  @@index([userId, updatedAt(sort: Desc)])
+  @@index([userId, pinned])
+  @@map("conversations")
+}
+
+model Message {
+  id               String    @id @default(uuid())
+  conversationId   String    @map("conversation_id")
+  role             String
+  content          String    @db.Text
+  reasoningContent String?   @map("reasoning_content") @db.Text
+  modelName        String?   @map("model_name")
+  attachments      Json?
+  tokens           Int?
+  modelConfigId    String?   @map("model_config_id")
+  createdAt        DateTime  @default(now()) @map("created_at")
+
+  conversation Conversation  @relation(fields: [conversationId], references: [id], onDelete: Cascade)
+
+  @@index([conversationId, createdAt])
+  @@map("messages")
+}
+
+model App {
+  id          String   @id @default(uuid())
+  name        String
+  route       String   @unique
+  description String?  @db.Text
+  iconUrl     String?  @map("icon_url")
+  isActive    Boolean  @default(true) @map("is_active")
+  createdAt   DateTime @default(now()) @map("created_at")
+  updatedAt   DateTime @updatedAt @map("updated_at")
+
+  @@map("apps")
+}
+
+model SiteConfig {
+  id        String   @id @default(uuid())
+  branding  Json
+  seo       Json
+  social    Json
+  contact   Json
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  @@map("site_configs")
+}
+
+model ChatRole {
+  id        String   @id @default(uuid())
+  name      String
+  promptKey String   @map("prompt_key")
+  isActive  Boolean  @default(true) @map("is_active")
+  sortOrder Int      @default(0) @map("sort_order")
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  @@index([isActive, sortOrder])
+  @@map("chat_roles")
+}
+
+model ChatConfig {
+  id        String   @id @default(uuid())
+  config    Json
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  @@map("chat_configs")
+}

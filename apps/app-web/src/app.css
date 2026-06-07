@@ -1,0 +1,4 @@
+@import '@fatnet/ui/theme.css';
+
+@source "../../../packages/ui/src/**/*.{ts,tsx}";
+@source "../../../packages/chat-engine/src/**/*.{ts,tsx}";

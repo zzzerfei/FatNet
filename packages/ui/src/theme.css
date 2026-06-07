@@ -1,0 +1,2365 @@
+@import "tailwindcss";
+
+@variant dark (&:where(.dark, .dark *));
+
+/* ===================================================================
+   FatNet Design System — Dark-First Neo-Glassmorphism
+   =================================================================== */
+
+@theme {
+  /* ================================================================
+     Color Palette — Light Mode (default)
+     All values in oklch(L C H) or oklch(L C H / alpha)
+     ================================================================ */
+
+  /* ── Surface Layers ── */
+  --color-surface-root: oklch(0.965 0.005 78);
+  --color-surface-base: oklch(0.980 0.005 78);
+  --color-surface-elevated: oklch(1 0 0);
+  --color-surface-glass: oklch(1 0 0 / 0.55);
+  --color-surface-glass-strong: oklch(1 0 0 / 0.80);
+
+  /* ── Text ── */
+  --color-text-primary: oklch(0.232 0.018 270);
+  --color-text-secondary: oklch(0.545 0.030 266);
+  --color-text-tertiary: oklch(0.708 0.024 275);
+  --color-text-inverse: oklch(0.942 0.012 265);
+
+  /* ── Accent Colors ── */
+  --color-accent-blue: oklch(0.579 0.214 265);
+  --color-accent-purple: oklch(0.606 0.219 293);
+  --color-accent-cyan: oklch(0.715 0.126 215);
+  --color-accent-orange: oklch(0.769 0.165 70);
+  --color-accent-pink: oklch(0.656 0.212 354);
+  --color-accent-green: oklch(0.723 0.192 150);
+
+  /* ── Glow (colored) ── */
+  --color-glow-blue: oklch(0.579 0.214 265 / 0.12);
+  --color-glow-purple: oklch(0.606 0.219 293 / 0.12);
+  --color-glow-orange: oklch(0.769 0.165 70 / 0.08);
+  --color-glow-cyan: oklch(0.715 0.126 215 / 0.10);
+
+  /* ── Border ── */
+  --color-border-subtle: oklch(0 0 0 / 0.06);
+  --color-border-default: oklch(0 0 0 / 0.10);
+  --color-border-strong: oklch(0 0 0 / 0.15);
+
+  /* ── shadcn/ui compatible tokens ── */
+  --color-background: var(--color-surface-base);
+  --color-foreground: var(--color-text-primary);
+  --color-card: var(--color-surface-elevated);
+  --color-card-foreground: var(--color-text-primary);
+  --color-popover: var(--color-surface-elevated);
+  --color-popover-foreground: var(--color-text-primary);
+  --color-primary: oklch(0.58 0.22 265);
+  --color-primary-foreground: oklch(1 0 0);
+  --color-secondary: oklch(0.968 0.007 248);
+  --color-secondary-foreground: oklch(0.208 0.040 266);
+  --color-muted: oklch(0.968 0.007 248);
+  --color-muted-foreground: oklch(0.554 0.041 257);
+  --color-accent: oklch(0.968 0.007 248);
+  --color-accent-foreground: oklch(0.208 0.040 266);
+  --color-destructive: oklch(0.637 0.208 25);
+  --color-destructive-foreground: oklch(1 0 0);
+  --color-border: var(--color-border-default);
+  --color-input: var(--color-border-default);
+  --color-ring: var(--color-accent-blue);
+  --color-cta: var(--color-accent-orange);
+  --color-cta-foreground: oklch(1 0 0);
+  --color-success: var(--color-accent-green);
+  --color-success-foreground: oklch(1 0 0);
+  --color-sidebar: var(--color-surface-elevated);
+  --color-sidebar-foreground: var(--color-text-primary);
+  --color-sidebar-primary: var(--color-accent-blue);
+  --color-sidebar-primary-foreground: oklch(1 0 0);
+  --color-sidebar-accent: oklch(0.968 0.007 248);
+  --color-sidebar-accent-foreground: oklch(0.208 0.040 266);
+  --color-sidebar-border: var(--color-border-subtle);
+  --color-sidebar-ring: var(--color-accent-blue);
+  --color-chart-1: var(--color-accent-blue);
+  --color-chart-2: var(--color-accent-orange);
+  --color-chart-3: var(--color-accent-green);
+  --color-chart-4: var(--color-accent-cyan);
+  --color-chart-5: var(--color-accent-purple);
+
+  /* ── Typography ── */
+  --font-heading: 'Outfit', sans-serif;
+  --font-body: 'Work Sans', sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+
+  /* ── Border Radius ── */
+  --radius: 0.75rem;
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: 1rem;
+  --radius-2xl: 1.5rem;
+  --radius-3xl: 2rem;
+
+  /* ── Shadows ── */
+  --shadow-card: 0 4px 24px oklch(0 0 0 / 0.04);
+  --shadow-card-hover: 0 16px 48px oklch(0 0 0 / 0.08);
+  --shadow-glow-blue: 0 0 40px var(--color-glow-blue);
+  --shadow-glow-purple: 0 0 40px var(--color-glow-purple);
+}
+
+/* ===================================================================
+   Dark Mode Overrides
+   =================================================================== */
+html.dark {
+  /* ── Surface Layers ── */
+  --color-surface-root: oklch(0.156 0.023 267);
+  --color-surface-base: oklch(0.181 0.030 271);
+  --color-surface-elevated: oklch(0.222 0.041 268);
+  --color-surface-glass: oklch(0.222 0.041 268 / 0.55);
+  --color-surface-glass-strong: oklch(0.222 0.041 268 / 0.82);
+
+  /* ── Text ── */
+  --color-text-primary: oklch(0.942 0.012 265);
+  --color-text-secondary: oklch(0.659 0.032 264);
+  --color-text-tertiary: oklch(0.497 0.040 267);
+  --color-text-inverse: oklch(0.232 0.018 270);
+
+  /* ── Accent Colors (slightly brighter for dark bg) ── */
+  --color-accent-blue: oklch(0.653 0.170 265);
+  --color-accent-purple: oklch(0.709 0.159 294);
+  --color-accent-cyan: oklch(0.754 0.139 233);
+  --color-accent-orange: oklch(0.837 0.164 84);
+  --color-accent-pink: oklch(0.725 0.175 350);
+  --color-accent-green: oklch(0.800 0.182 152);
+
+  /* ── Glow (brighter for dark bg) ── */
+  --color-glow-blue: oklch(0.653 0.170 265 / 0.20);
+  --color-glow-purple: oklch(0.709 0.159 294 / 0.18);
+  --color-glow-orange: oklch(0.837 0.164 84 / 0.14);
+  --color-glow-cyan: oklch(0.754 0.139 233 / 0.16);
+
+  /* ── Border ── */
+  --color-border-subtle: oklch(1 0 0 / 0.06);
+  --color-border-default: oklch(1 0 0 / 0.10);
+  --color-border-strong: oklch(1 0 0 / 0.16);
+
+  /* ── shadcn/ui overrides ── */
+  --color-background: var(--color-surface-base);
+  --color-foreground: var(--color-text-primary);
+  --color-card: var(--color-surface-elevated);
+  --color-card-foreground: var(--color-text-primary);
+  --color-popover: var(--color-surface-elevated);
+  --color-popover-foreground: var(--color-text-primary);
+  --color-primary: oklch(0.65 0.22 265);
+  --color-primary-foreground: oklch(1 0 0);
+  --color-secondary: oklch(0.22 0 0);
+  --color-secondary-foreground: oklch(0.985 0 0);
+  --color-muted: oklch(0.22 0 0);
+  --color-muted-foreground: var(--color-text-tertiary);
+  --color-accent: oklch(0.22 0 0);
+  --color-accent-foreground: oklch(0.985 0 0);
+  --color-destructive: oklch(0.577 0.245 27);
+  --color-destructive-foreground: oklch(1 0 0);
+  --color-border: var(--color-border-default);
+  --color-input: var(--color-border-default);
+  --color-ring: var(--color-accent-blue);
+  --color-cta: var(--color-accent-orange);
+  --color-cta-foreground: oklch(0.15 0 0);
+  --color-success: var(--color-accent-green);
+  --color-success-foreground: oklch(0.15 0 0);
+  --color-sidebar: var(--color-surface-root);
+  --color-sidebar-foreground: var(--color-text-primary);
+  --color-sidebar-primary: var(--color-accent-blue);
+  --color-sidebar-primary-foreground: oklch(1 0 0);
+  --color-sidebar-accent: oklch(0.22 0 0);
+  --color-sidebar-accent-foreground: var(--color-text-primary);
+  --color-sidebar-border: var(--color-border-subtle);
+  --color-sidebar-ring: var(--color-accent-blue);
+
+  /* ── Shadows (darker, more diffuse) ── */
+  --shadow-card: 0 4px 24px oklch(0 0 0 / 0.25);
+  --shadow-card-hover: 0 16px 48px oklch(0 0 0 / 0.40);
+  --shadow-glow-blue: 0 0 60px var(--color-glow-blue);
+  --shadow-glow-purple: 0 0 60px var(--color-glow-purple);
+}
+
+/* ===================================================================
+   Base Styles
+   =================================================================== */
+html {
+  font-family: var(--font-body);
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--color-surface-base);
+  color: var(--color-text-primary);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-heading);
+}
+
+/* ===================================================================
+   Glassmorphism Utilities
+   =================================================================== */
+.glass {
+  background: var(--color-surface-glass);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--color-border-subtle);
+}
+
+.glass-strong {
+  background: var(--color-surface-glass-strong);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid var(--color-border-default);
+}
+
+/* ===================================================================
+   Gradient Text
+   =================================================================== */
+.gradient-text {
+  background: linear-gradient(
+    135deg,
+    var(--color-accent-blue) 0%,
+    var(--color-accent-purple) 40%,
+    var(--color-accent-cyan) 100%
+  );
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.gradient-text-warm {
+  background: linear-gradient(
+    135deg,
+    var(--color-accent-blue) 0%,
+    var(--color-accent-purple) 40%,
+    var(--color-accent-orange) 70%,
+    var(--color-accent-pink) 100%
+  );
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ===================================================================
+   CTA Button Gradient
+   =================================================================== */
+.gradient-cta {
+  background: linear-gradient(
+    135deg,
+    var(--color-accent-blue) 0%,
+    var(--color-accent-purple) 50%,
+    var(--color-accent-cyan) 100%
+  );
+  color: oklch(1 0 0);
+  border: none;
+}
+
+/* ===================================================================
+   Aurora Background (Dark Mode) — Large Blurred Blobs
+   =================================================================== */
+@keyframes aurora-drift-blue {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  25%  { transform: translate(40px, -30px) scale(1.08); }
+  50%  { transform: translate(-20px, 20px) scale(0.94); }
+  75%  { transform: translate(30px, 15px) scale(1.03); }
+}
+
+@keyframes aurora-drift-purple {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  33%  { transform: translate(-50px, -20px) scale(1.1); }
+  66%  { transform: translate(25px, 35px) scale(0.92); }
+}
+
+@keyframes aurora-drift-orange {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  50%  { transform: translate(-25px, -40px) scale(1.06); }
+}
+
+@keyframes aurora-drift-cyan {
+  0%, 100% { transform: translate(0, 0); opacity: 0.6; }
+  50%  { transform: translate(30px, -20px); opacity: 1; }
+}
+
+@keyframes aurora-breathe {
+  0%, 100% { opacity: 0.7; transform: scale(1); }
+  50%  { opacity: 1; transform: scale(1.12); }
+}
+
+.animate-aurora-blue {
+  animation: aurora-drift-blue 22s ease-in-out infinite;
+}
+
+.animate-aurora-purple {
+  animation: aurora-drift-purple 18s ease-in-out infinite;
+}
+
+.animate-aurora-orange {
+  animation: aurora-drift-orange 16s ease-in-out infinite;
+}
+
+.animate-aurora-cyan {
+  animation: aurora-drift-cyan 14s ease-in-out infinite;
+}
+
+.animate-aurora-breathe {
+  animation: aurora-breathe 8s ease-in-out infinite;
+}
+
+/* ===================================================================
+   Float Animations (Cards)
+   =================================================================== */
+@keyframes float {
+  0%, 100% { transform: translateY(0px) rotate(var(--float-rotate, 0deg)); }
+  50%  { transform: translateY(-18px) rotate(var(--float-rotate, 0deg)); }
+}
+
+@keyframes float-slow {
+  0%, 100% { transform: translateY(0px) rotate(var(--float-rotate, 0deg)); }
+  50%  { transform: translateY(-10px) rotate(var(--float-rotate, 0deg)); }
+}
+
+@keyframes float-card {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  25%  { transform: translateY(-12px) rotate(1.5deg); }
+  50%  { transform: translateY(-5px) rotate(-1deg); }
+  75%  { transform: translateY(-16px) rotate(0.5deg); }
+}
+
+.animate-float {
+  animation: float 6s ease-in-out infinite;
+  will-change: transform;
+}
+
+.animate-float-slow {
+  animation: float-slow 8s ease-in-out infinite;
+  will-change: transform;
+}
+
+.animate-float-card {
+  animation: float-card 7s ease-in-out infinite;
+  will-change: transform;
+}
+
+.animate-float-delay-1 { animation-delay: -1s; }
+.animate-float-delay-2 { animation-delay: -2.5s; }
+.animate-float-delay-3 { animation-delay: -4s; }
+.animate-float-delay-4 { animation-delay: -5.5s; }
+
+/* ===================================================================
+   Glow Pulse
+   =================================================================== */
+@keyframes glow-pulse {
+  0%, 100% { box-shadow: 0 0 30px var(--color-glow-blue); }
+  50%  { box-shadow: 0 0 60px var(--color-glow-purple); }
+}
+
+.animate-glow-pulse {
+  animation: glow-pulse 4s ease-in-out infinite;
+}
+
+/* ===================================================================
+   Fade In Up (with staggered children)
+   =================================================================== */
+@keyframes fade-in-up {
+  from { opacity: 0; transform: translateY(28px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.animate-fade-in-up {
+  animation: fade-in-up 0.7s ease-out forwards;
+}
+
+.stagger-1 { animation-delay: 0.1s; }
+.stagger-2 { animation-delay: 0.2s; }
+.stagger-3 { animation-delay: 0.3s; }
+.stagger-4 { animation-delay: 0.4s; }
+.stagger-5 { animation-delay: 0.5s; }
+.stagger-6 { animation-delay: 0.6s; }
+.stagger-7 { animation-delay: 0.7s; }
+.stagger-8 { animation-delay: 0.8s; }
+
+/* ===================================================================
+   Breathe (gentle opacity + scale pulse)
+   =================================================================== */
+@keyframes breathe {
+  0%, 100% { opacity: 0.5; transform: scale(1); }
+  50%  { opacity: 1; transform: scale(1.06); }
+}
+
+.animate-breathe {
+  animation: breathe 4s ease-in-out infinite;
+}
+
+/* ===================================================================
+   Scrollbar Styling
+   =================================================================== */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-border-default);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-text-tertiary);
+}
+
+/* ===================================================================
+   Streaming Content — 流式代码块（轻量，不加载 Shiki）
+   =================================================================== */
+.streaming-content .sc-block {
+  margin: 0.75rem 0;
+  border-radius: 12px;
+  border: 1px solid oklch(0 0 0 / 0.06);
+  overflow: hidden;
+  background: oklch(0.975 0.004 270);
+  box-shadow: 0 1px 4px oklch(0 0 0 / 0.03);
+}
+html.dark .streaming-content .sc-block {
+  background: oklch(0.222 0.041 268 / 0.75);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-color: oklch(1 0 0 / 0.06);
+  box-shadow: var(--shadow-card);
+}
+
+.streaming-content .sc-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 6px 16px;
+  font-size: 0.75rem;
+  font-family: var(--font-mono);
+  color: oklch(0.545 0.030 266);
+  border-bottom: 1px solid oklch(0 0 0 / 0.05);
+  background: oklch(0 0 0 / 0.015);
+}
+html.dark .streaming-content .sc-header {
+  color: var(--color-text-tertiary);
+  border-bottom-color: oklch(1 0 0 / 0.06);
+  background: oklch(1 0 0 / 0.03);
+}
+
+.streaming-content .sc-dot {
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: oklch(0.58 0.22 265);
+  box-shadow: 0 0 6px oklch(0.58 0.22 265 / 0.30);
+}
+html.dark .streaming-content .sc-dot {
+  background: var(--color-accent-blue);
+  box-shadow: 0 0 6px var(--color-glow-blue);
+}
+
+.streaming-content .sc-pre {
+  margin: 0;
+  padding: 0.75rem 1rem;
+  overflow-x: auto;
+  font-size: 0.75rem;
+  font-family: var(--font-mono);
+  line-height: 1.5rem;
+  color: oklch(0.232 0.018 270);
+  white-space: pre;
+}
+html.dark .streaming-content .sc-pre {
+  color: var(--color-text-primary);
+}
+
+.streaming-content .sc-copy-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 8px;
+  border-radius: 6px;
+  border: none;
+  background: transparent;
+  color: inherit;
+  font-size: 0.7rem;
+  font-family: var(--font-mono);
+  cursor: pointer;
+  opacity: 0;
+  transition: opacity 0.15s, background 0.15s;
+}
+.streaming-content .sc-block:hover .sc-copy-btn {
+  opacity: 1;
+}
+.streaming-content .sc-copy-btn:hover {
+  background: oklch(0 0 0 / 0.06);
+}
+html.dark .streaming-content .sc-copy-btn:hover {
+  background: oklch(1 0 0 / 0.08);
+}
+
+/* ===================================================================
+   Prose / Markdown
+   =================================================================== */
+.prose {
+  --tw-prose-body: var(--color-text-primary);
+  --tw-prose-headings: var(--color-text-primary);
+  --tw-prose-links: var(--color-accent-blue);
+  --tw-prose-code: var(--color-text-primary);
+  --tw-prose-pre-bg: var(--color-muted);
+  --tw-prose-pre-code: var(--color-text-primary);
+}
+
+/* ===================================================================
+   Chat Design System — Premium Neo-Glassmorphism
+   Light: Clean, breathable, subtle depth with gradient accents
+   Dark: Aurora Glassmorphism — vivid glows, layered glass
+   =================================================================== */
+
+/* ── Chat Scene: Main area background ── */
+.chat-scene {
+  position: relative;
+  background: oklch(0.985 0.002 270);
+}
+.chat-scene::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background:
+    radial-gradient(ellipse 60% 50% at 15% 5%, oklch(0.72 0.14 265 / 0.06) 0%, transparent 60%),
+    radial-gradient(ellipse 50% 40% at 85% 10%, oklch(0.74 0.12 293 / 0.05) 0%, transparent 55%),
+    radial-gradient(ellipse 40% 30% at 50% 95%, oklch(0.80 0.08 215 / 0.04) 0%, transparent 50%);
+}
+html.dark .chat-scene {
+  background: var(--color-surface-root);
+}
+html.dark .chat-scene::before {
+  background:
+    radial-gradient(ellipse 80% 60% at 20% 10%, oklch(0.653 0.170 265 / 0.18) 0%, transparent 60%),
+    radial-gradient(ellipse 70% 50% at 80% 15%, oklch(0.709 0.159 294 / 0.14) 0%, transparent 55%),
+    radial-gradient(ellipse 50% 40% at 50% 90%, oklch(0.754 0.139 233 / 0.10) 0%, transparent 50%);
+}
+
+/* ── Chat Sidebar Panel ── */
+.chat-sidebar-panel {
+  background: oklch(0.975 0.004 270);
+  border-right: 1px solid oklch(0 0 0 / 0.06);
+}
+html.dark .chat-sidebar-panel {
+  background: oklch(0.156 0.023 267 / 0.85);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border-right: 1px solid oklch(1 0 0 / 0.06);
+}
+
+/* ── Sidebar Aside — Desktop collapse/expand ── */
+.chat-sidebar-aside {
+  display: none;
+  flex-direction: column;
+  flex-shrink: 0;
+  width: 300px;
+  overflow: hidden;
+  transition: width 0.3s cubic-bezier(0.4, 0, 0.2, 1),
+              opacity 0.2s ease;
+  border-right: 1px solid oklch(0 0 0 / 0.06);
+}
+@media (min-width: 768px) {
+  .chat-sidebar-aside {
+    display: flex;
+  }
+}
+.chat-sidebar-aside-collapsed {
+  width: 0;
+  border-right-width: 0;
+  opacity: 0;
+}
+.chat-sidebar-inner {
+  width: 300px;
+  min-width: 300px;
+  height: 100%;
+}
+
+/* Sidebar logo */
+.chat-sidebar-logo {
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, oklch(0.58 0.22 265), oklch(0.606 0.219 293));
+  box-shadow: 0 2px 8px oklch(0.58 0.22 265 / 0.25);
+  flex-shrink: 0;
+}
+
+/* Sidebar divider */
+.chat-sidebar-divider {
+  margin: 8px 12px;
+  height: 1px;
+  flex-shrink: 0;
+  background: oklch(0 0 0 / 0.06);
+}
+html.dark .chat-sidebar-divider {
+  background: oklch(1 0 0 / 0.06);
+}
+
+/* Sidebar search */
+.chat-sidebar-search-icon {
+  position: absolute;
+  left: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 14px;
+  height: 14px;
+  color: oklch(0.545 0.030 266);
+}
+.chat-sidebar-search-input {
+  width: 100%;
+  height: 32px;
+  padding-left: 32px;
+  padding-right: 12px;
+  font-size: 12px;
+  border-radius: 8px;
+  border: 1px solid oklch(0 0 0 / 0.08);
+  background: oklch(0 0 0 / 0.02);
+  color: oklch(0.232 0.018 270);
+  outline: none;
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+.chat-sidebar-search-input:focus {
+  border-color: oklch(0.58 0.22 265 / 0.4);
+  background: oklch(0.58 0.22 265 / 0.03);
+}
+html.dark .chat-sidebar-search-input {
+  border-color: oklch(1 0 0 / 0.08);
+  background: oklch(1 0 0 / 0.03);
+  color: oklch(0.855 0.007 270);
+}
+html.dark .chat-sidebar-search-input:focus {
+  border-color: oklch(0.653 0.170 265 / 0.4);
+  background: oklch(0.653 0.170 265 / 0.05);
+}
+.chat-sidebar-search-global-btn {
+  position: absolute;
+  right: 6px;
+  top: 50%;
+  transform: translateY(-50%);
+  height: 20px;
+  padding: 0 6px;
+  border-radius: 4px;
+  font-size: 10px;
+  color: oklch(0.58 0.22 265);
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+.chat-sidebar-search-global-btn:hover {
+  background: oklch(0 0 0 / 0.04);
+}
+
+/* Sidebar item actions */
+.chat-sidebar-item-actions {
+  flex-shrink: 0;
+  opacity: 0;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  transition: opacity 0.15s ease;
+}
+.group:hover .chat-sidebar-item-actions {
+  opacity: 1;
+}
+.chat-sidebar-item-action {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 20px;
+  width: 20px;
+  border-radius: 6px;
+  cursor: pointer;
+  color: oklch(0.545 0.030 266);
+  transition: background 0.15s ease, color 0.15s ease;
+}
+.chat-sidebar-item-action:hover {
+  background: oklch(0 0 0 / 0.04);
+}
+.chat-sidebar-item-action-danger:hover {
+  color: oklch(0.577 0.175 29);
+  background: oklch(0.577 0.175 29 / 0.08);
+}
+
+/* Sidebar expand button (collapsed state) */
+.chat-sidebar-expand-btn {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  z-index: 20;
+  height: 36px;
+  width: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 12px;
+  cursor: pointer;
+  background: oklch(1 0 0);
+  border: 1px solid oklch(0 0 0 / 0.08);
+  box-shadow: 0 2px 8px oklch(0 0 0 / 0.06);
+  color: oklch(0.545 0.030 266);
+  transition: all 0.2s ease;
+}
+.chat-sidebar-expand-btn:hover {
+  transform: scale(1.05);
+  box-shadow: 0 4px 16px oklch(0 0 0 / 0.08);
+}
+.chat-sidebar-expand-btn:active {
+  transform: scale(0.95);
+}
+html.dark .chat-sidebar-expand-btn {
+  background: oklch(0.222 0.041 268);
+  border-color: oklch(1 0 0 / 0.08);
+  box-shadow: 0 2px 8px oklch(0 0 0 / 0.20);
+  color: oklch(0.556 0.030 266);
+}
+html.dark .chat-sidebar-expand-btn:hover {
+  box-shadow: 0 4px 16px oklch(0 0 0 / 0.30);
+}
+
+/* ── Sidebar Model Bar ── */
+.chat-sidebar-model-bar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0 2px;
+}
+.chat-sidebar-model-config-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 10px;
+  border: 1px solid oklch(0 0 0 / 0.08);
+  background: oklch(0 0 0 / 0.02);
+  color: oklch(0.545 0.030 266);
+  cursor: pointer;
+  transition: all 0.2s ease;
+  flex-shrink: 0;
+}
+.chat-sidebar-model-config-btn:hover {
+  background: oklch(0.58 0.22 265 / 0.06);
+  border-color: oklch(0.58 0.22 265 / 0.20);
+  color: oklch(0.58 0.22 265);
+}
+html.dark .chat-sidebar-model-config-btn {
+  border-color: oklch(1 0 0 / 0.08);
+  background: oklch(1 0 0 / 0.03);
+  color: oklch(0.556 0.030 266);
+}
+html.dark .chat-sidebar-model-config-btn:hover {
+  background: oklch(0.653 0.170 265 / 0.08);
+  border-color: oklch(0.653 0.170 265 / 0.20);
+  color: oklch(0.653 0.170 265);
+}
+
+/* ── New Chat Button — Larger, bolder ── */
+.chat-new-chat-btn {
+  flex: 1;
+  height: 44px;
+  gap: 8px;
+  border-radius: 14px;
+  font-size: 14px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  background: linear-gradient(135deg, oklch(0.58 0.22 265), oklch(0.606 0.219 293));
+  color: oklch(1 0 0);
+  border: none;
+  box-shadow: 0 4px 16px oklch(0.58 0.22 265 / 0.20);
+}
+.chat-new-chat-btn:hover {
+  transform: scale(1.02);
+  box-shadow: 0 6px 24px oklch(0.58 0.22 265 / 0.28);
+}
+.chat-new-chat-btn:active {
+  transform: scale(0.98);
+}
+.chat-new-chat-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
+}
+html.dark .chat-new-chat-btn {
+  background: linear-gradient(135deg, oklch(0.653 0.170 265 / 0.35), oklch(0.709 0.159 294 / 0.28));
+  box-shadow: 0 4px 16px oklch(0.653 0.170 265 / 0.15);
+}
+html.dark .chat-new-chat-btn:hover {
+  box-shadow: 0 6px 24px oklch(0.653 0.170 265 / 0.22);
+}
+
+/* ── Sidebar Search Trigger Button ── */
+.chat-sidebar-search-trigger-btn {
+  width: 44px;
+  height: 44px;
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  border: 1px solid oklch(0 0 0 / 0.08);
+  background: oklch(0 0 0 / 0.02);
+  color: oklch(0.545 0.030 266);
+  transition: all 0.2s ease;
+  flex-shrink: 0;
+}
+.chat-sidebar-search-trigger-btn:hover {
+  background: oklch(0.58 0.22 265 / 0.06);
+  border-color: oklch(0.58 0.22 265 / 0.20);
+  color: oklch(0.58 0.22 265);
+}
+html.dark .chat-sidebar-search-trigger-btn {
+  border-color: oklch(1 0 0 / 0.08);
+  background: oklch(1 0 0 / 0.03);
+  color: oklch(0.556 0.030 266);
+}
+html.dark .chat-sidebar-search-trigger-btn:hover {
+  background: oklch(0.653 0.170 265 / 0.08);
+  border-color: oklch(0.653 0.170 265 / 0.20);
+  color: oklch(0.653 0.170 265);
+}
+
+/* ── Sidebar More Button (per conversation) ── */
+.chat-sidebar-more-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 6px;
+  cursor: pointer;
+  color: oklch(0.545 0.030 266);
+  opacity: 0;
+  transition: opacity 0.15s ease, background 0.15s ease, color 0.15s ease;
+  flex-shrink: 0;
+  border: none;
+  background: transparent;
+}
+.group:hover .chat-sidebar-more-btn {
+  opacity: 1;
+}
+.chat-sidebar-more-btn:hover {
+  background: oklch(0 0 0 / 0.06);
+  color: oklch(0.4 0.02 270);
+}
+html.dark .chat-sidebar-more-btn:hover {
+  background: oklch(1 0 0 / 0.06);
+  color: oklch(0.855 0.007 270);
+}
+
+/* ── Sidebar Item Renaming State ── */
+.chat-sidebar-item-renaming {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  border-radius: 10px;
+  background: oklch(0.58 0.22 265 / 0.04);
+  border: 1px solid oklch(0.58 0.22 265 / 0.15);
+}
+html.dark .chat-sidebar-item-renaming {
+  background: oklch(0.653 0.170 265 / 0.06);
+  border-color: oklch(0.653 0.170 265 / 0.20);
+}
+
+/* ── Global Search Overlay (DeepSeek style) ── */
+.global-search-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding-top: min(20vh, 160px);
+  background: oklch(0 0 0 / 0.50);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  animation: global-search-fade-in 0.15s ease;
+}
+@keyframes global-search-fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+.global-search-modal {
+  width: 560px;
+  max-width: 90vw;
+  max-height: 70vh;
+  border-radius: 16px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  background: oklch(1 0 0);
+  border: 1px solid oklch(0 0 0 / 0.08);
+  box-shadow:
+    0 24px 80px oklch(0 0 0 / 0.18),
+    0 8px 32px oklch(0 0 0 / 0.08);
+  animation: global-search-scale-in 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+@keyframes global-search-scale-in {
+  from { opacity: 0; transform: scale(0.96) translateY(-8px); }
+  to { opacity: 1; transform: scale(1) translateY(0); }
+}
+html.dark .global-search-modal {
+  background: oklch(0.178 0.025 267);
+  border-color: oklch(1 0 0 / 0.08);
+  box-shadow:
+    0 24px 80px oklch(0 0 0 / 0.40),
+    0 8px 32px oklch(0 0 0 / 0.20);
+}
+.global-search-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 16px 20px;
+  border-bottom: 1px solid oklch(0 0 0 / 0.06);
+}
+html.dark .global-search-header {
+  border-bottom-color: oklch(1 0 0 / 0.06);
+}
+.global-search-kbd {
+  font-size: 10px;
+  font-family: var(--font-mono, monospace);
+  padding: 2px 6px;
+  border-radius: 4px;
+  border: 1px solid oklch(0 0 0 / 0.10);
+  background: oklch(0 0 0 / 0.03);
+  color: oklch(0.545 0.030 266);
+  line-height: 1.4;
+}
+html.dark .global-search-kbd {
+  border-color: oklch(1 0 0 / 0.10);
+  background: oklch(1 0 0 / 0.04);
+  color: oklch(0.556 0.030 266);
+}
+.global-search-results {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 4px 0;
+}
+.global-search-result-item {
+  display: block;
+  width: 100%;
+  text-align: left;
+  padding: 12px 20px;
+  border-bottom: 1px solid oklch(0 0 0 / 0.04);
+  cursor: pointer;
+  transition: background 0.15s ease;
+  background: transparent;
+  border-top: none;
+  border-left: none;
+  border-right: none;
+}
+.global-search-result-item:hover {
+  background: oklch(0.58 0.22 265 / 0.04);
+}
+html.dark .global-search-result-item {
+  border-bottom-color: oklch(1 0 0 / 0.04);
+}
+html.dark .global-search-result-item:hover {
+  background: oklch(0.653 0.170 265 / 0.06);
+}
+
+/* ── Sidebar Footer (fixed bottom) ── */
+.chat-sidebar-footer {
+  padding: 12px 16px;
+  border-top: 1px solid oklch(0 0 0 / 0.06);
+  background: oklch(0.99 0.005 266);
+}
+html.dark .chat-sidebar-footer {
+  border-top-color: oklch(1 0 0 / 0.06);
+  background: oklch(0.16 0.02 267);
+}
+
+/* ── Collapsed Sidebar ── */
+.chat-sidebar-collapsed-aside {
+  display: none;
+  flex-direction: column;
+  flex-shrink: 0;
+  width: 56px;
+  border-right: 1px solid oklch(0 0 0 / 0.06);
+  background: oklch(0.99 0.005 266);
+  transition: width 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+@media (min-width: 768px) {
+  .chat-sidebar-collapsed-aside {
+    display: flex;
+  }
+}
+html.dark .chat-sidebar-collapsed-aside {
+  border-right-color: oklch(1 0 0 / 0.06);
+  background: oklch(0.16 0.02 267);
+}
+.chat-sidebar-collapsed-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  border: none;
+  background: transparent;
+  color: oklch(0.545 0.030 266);
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+.chat-sidebar-collapsed-btn:hover {
+  background: oklch(0.58 0.22 265 / 0.06);
+  color: oklch(0.58 0.22 265);
+}
+.chat-sidebar-collapsed-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+html.dark .chat-sidebar-collapsed-btn:hover {
+  background: oklch(0.653 0.170 265 / 0.08);
+  color: oklch(0.653 0.170 265);
+}
+.chat-sidebar-collapsed-logo {
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  background: linear-gradient(135deg, oklch(0.58 0.22 265), oklch(0.606 0.219 293));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+/* ── Search Enhancements ── */
+.search-icon-wrapper {
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  background: oklch(0.58 0.22 265 / 0.06);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+html.dark .search-icon-wrapper {
+  background: oklch(0.653 0.170 265 / 0.08);
+}
+.search-empty-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  background: oklch(0 0 0 / 0.03);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+html.dark .search-empty-icon {
+  background: oklch(1 0 0 / 0.04);
+}
+.search-highlight {
+  background: oklch(0.58 0.22 265 / 0.15);
+  color: oklch(0.58 0.22 265);
+  border-radius: 2px;
+  padding: 0 1px;
+}
+html.dark .search-highlight {
+  background: oklch(0.653 0.170 265 / 0.20);
+  color: oklch(0.653 0.170 265);
+}
+.search-role-tag {
+  font-size: 10px;
+  padding: 1px 6px;
+  border-radius: 4px;
+  background: oklch(0.58 0.22 265 / 0.06);
+  color: oklch(0.58 0.22 265);
+  font-weight: 500;
+  margin-left: auto;
+  flex-shrink: 0;
+}
+html.dark .search-role-tag {
+  background: oklch(0.653 0.170 265 / 0.10);
+  color: oklch(0.653 0.170 265);
+}
+
+/* ── Model Config Inline (inside model selector overlay) ── */
+.model-config-inline {
+  max-height: 260px;
+  overflow-y: auto;
+  padding: 0 16px 8px;
+}
+.model-config-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 4px;
+  border-bottom: 1px solid oklch(0 0 0 / 0.04);
+  transition: background 0.15s ease;
+}
+html.dark .model-config-item {
+  border-bottom-color: oklch(1 0 0 / 0.04);
+}
+.model-config-item:hover {
+  background: oklch(0 0 0 / 0.02);
+}
+html.dark .model-config-item:hover {
+  background: oklch(1 0 0 / 0.02);
+}
+.model-config-action-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 6px;
+  border: none;
+  background: transparent;
+  color: oklch(0.545 0.030 266);
+  cursor: pointer;
+  transition: all 0.15s ease;
+  flex-shrink: 0;
+}
+.model-config-action-btn:hover {
+  background: oklch(0.58 0.22 265 / 0.06);
+  color: oklch(0.58 0.22 265);
+}
+.model-config-delete-btn:hover {
+  background: oklch(0.577 0.245 27 / 0.06);
+  color: oklch(0.577 0.245 27);
+}
+.model-config-form {
+  padding: 16px 4px 8px;
+  border-top: 1px solid oklch(0 0 0 / 0.06);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  background: oklch(0 0 0 / 0.01);
+  border-radius: 8px;
+}
+html.dark .model-config-form {
+  border-top-color: oklch(1 0 0 / 0.06);
+  background: oklch(1 0 0 / 0.01);
+}
+.model-config-label {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.model-config-label > span {
+  font-size: 13px;
+  font-weight: 500;
+  color: oklch(0.2 0.02 270);
+}
+html.dark .model-config-label > span {
+  color: oklch(0.855 0.007 270);
+}
+.model-config-select {
+  width: 100%;
+  height: 32px;
+  padding: 0 8px;
+  border-radius: 8px;
+  border: 1px solid oklch(0 0 0 / 0.10);
+  background: oklch(1 0 0);
+  color: oklch(0.2 0.02 270);
+  font-size: 14px;
+  outline: none;
+  cursor: pointer;
+  transition: border-color 0.2s ease;
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg width='10' height='6' viewBox='0 0 10 6' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M1 1L5 5L9 1' stroke='%236C6F7D' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 8px center;
+  padding-right: 24px;
+}
+.model-config-select:focus {
+  border-color: oklch(0.58 0.22 265 / 0.40);
+}
+html.dark .model-config-select {
+  border-color: oklch(1 0 0 / 0.12);
+  background-color: oklch(0.178 0.025 267);
+  color: oklch(0.855 0.007 270);
+  background-image: url("data:image/svg+xml,%3Csvg width='10' height='6' viewBox='0 0 10 6' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M1 1L5 5L9 1' stroke='%238B8D97' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+}
+html.dark .model-config-select:focus {
+  border-color: oklch(0.653 0.170 265 / 0.40);
+}
+
+/* ── Model Config Modal — centered dialog ── */
+.model-config-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: oklch(0 0 0 / 0.30);
+  backdrop-filter: blur(4px);
+  animation: global-search-overlay-in 0.15s ease-out;
+}
+.model-config-dialog {
+  width: 420px;
+  max-width: 90vw;
+  max-height: 80vh;
+  border-radius: 16px;
+  background: oklch(1 0 0);
+  border: 1px solid oklch(0 0 0 / 0.06);
+  box-shadow: 0 24px 80px oklch(0 0 0 / 0.15), 0 0 0 1px oklch(0 0 0 / 0.04);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  animation: global-search-modal-in 0.2s ease-out;
+  margin-top: -5vh;
+}
+html.dark .model-config-dialog {
+  background: oklch(0.178 0.025 267);
+  border-color: oklch(1 0 0 / 0.08);
+  box-shadow: 0 24px 80px oklch(0 0 0 / 0.40), 0 0 0 1px oklch(1 0 0 / 0.06);
+}
+
+/* ── Chat Bubble: Base ── */
+.chat-bubble {
+  padding: 0.75rem 1rem;
+  font-size: 0.875rem;
+  line-height: 1.625;
+  border-radius: 1.25rem;
+  position: relative;
+  transition: box-shadow 0.2s ease;
+}
+
+/* ── Chat Bubble: User — Vibrant gradient with directional tail ── */
+.chat-bubble-user {
+  background: linear-gradient(
+    135deg,
+    oklch(0.58 0.22 265) 0%,
+    oklch(0.606 0.219 293) 100%
+  );
+  color: oklch(1 0 0);
+  border: none;
+  border-radius: 1.25rem 1.25rem 0.25rem 1.25rem;
+  box-shadow:
+    0 2px 12px oklch(0.58 0.22 265 / 0.20),
+    0 1px 3px oklch(0 0 0 / 0.06),
+    inset 0 1px 0 oklch(1 0 0 / 0.15);
+}
+html.dark .chat-bubble-user {
+  background: linear-gradient(
+    135deg,
+    oklch(0.653 0.170 265 / 0.30) 0%,
+    oklch(0.709 0.159 294 / 0.22) 100%
+  );
+  color: var(--color-text-primary);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border: 1px solid oklch(0.653 0.170 265 / 0.25);
+  border-radius: 1.25rem 1.25rem 0.25rem 1.25rem;
+  box-shadow:
+    0 2px 20px oklch(0.653 0.170 265 / 0.12),
+    inset 0 1px 0 oklch(1 0 0 / 0.06);
+}
+
+/* ── Chat Bubble: Assistant — Clean white card with directional tail ── */
+.chat-bubble-assistant {
+  background: oklch(1 0 0);
+  border: 1px solid oklch(0 0 0 / 0.06);
+  border-radius: 1.25rem 1.25rem 1.25rem 0.25rem;
+  box-shadow:
+    0 1px 4px oklch(0 0 0 / 0.04),
+    0 4px 16px oklch(0 0 0 / 0.02),
+    inset 0 1px 0 oklch(1 0 0 / 0.80);
+}
+html.dark .chat-bubble-assistant {
+  background: oklch(0.222 0.041 268 / 0.75);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border: 1px solid oklch(1 0 0 / 0.08);
+  border-radius: 1.25rem 1.25rem 1.25rem 0.25rem;
+  box-shadow:
+    0 4px 20px oklch(0 0 0 / 0.20),
+    inset 0 1px 0 oklch(1 0 0 / 0.04);
+}
+
+/* ── Message Collapse ── */
+.msg-collapsed {
+  max-height: 20rem;
+  overflow: hidden;
+}
+.msg-collapse-fade {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 5rem;
+  background: linear-gradient(to bottom, transparent, oklch(1 0 0));
+  pointer-events: none;
+}
+html.dark .msg-collapse-fade {
+  background: linear-gradient(to bottom, transparent, oklch(0.222 0.041 268 / 0.75));
+}
+.msg-collapse-toggle {
+  margin-top: 0.25rem;
+  padding: 0.25rem 0.75rem;
+  font-size: 0.75rem;
+  color: oklch(0.58 0.22 265);
+  background: none;
+  border: none;
+  cursor: pointer;
+  border-radius: 0.5rem;
+  transition: background 0.15s;
+}
+.msg-collapse-toggle:hover {
+  background: oklch(0 0 0 / 0.04);
+}
+html.dark .msg-collapse-toggle {
+  color: var(--color-accent-blue);
+}
+html.dark .msg-collapse-toggle:hover {
+  background: oklch(1 0 0 / 0.06);
+}
+
+/* ── Token Usage ── */
+.chat-token-usage {
+  font-size: 0.65rem;
+  color: oklch(0.55 0.02 266);
+  font-family: var(--font-mono);
+  padding: 0 0.25rem;
+}
+html.dark .chat-token-usage {
+  color: var(--color-text-tertiary);
+}
+
+/* ── Chat Input Container — Premium glass card ── */
+.chat-input-container {
+  background: oklch(1 0 0);
+  border: 1px solid oklch(0 0 0 / 0.08);
+  border-radius: 16px;
+  box-shadow:
+    0 2px 8px oklch(0 0 0 / 0.04),
+    0 8px 32px oklch(0 0 0 / 0.03);
+  transition: border-color 0.3s cubic-bezier(0.4, 0, 0.2, 1),
+              box-shadow 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.chat-input-container:focus-within {
+  border-color: oklch(0.58 0.22 265 / 0.40);
+  box-shadow:
+    0 2px 8px oklch(0 0 0 / 0.04),
+    0 0 0 3px oklch(0.58 0.22 265 / 0.08);
+}
+html.dark .chat-input-container {
+  background: oklch(0.222 0.041 268 / 0.80);
+  backdrop-filter: blur(28px);
+  -webkit-backdrop-filter: blur(28px);
+  border: 1px solid oklch(1 0 0 / 0.10);
+  box-shadow: 0 4px 32px oklch(0 0 0 / 0.30);
+}
+html.dark .chat-input-container:focus-within {
+  border-color: oklch(0.653 0.170 265 / 0.50);
+  box-shadow: 0 0 0 1px oklch(0.653 0.170 265 / 0.15);
+}
+
+/* ── Chat Send Button — Gradient with glow ── */
+.chat-send-btn {
+  background: linear-gradient(135deg, var(--color-accent-blue), var(--color-accent-purple));
+  color: oklch(1 0 0);
+  box-shadow:
+    0 2px 12px oklch(0.58 0.22 265 / 0.25),
+    0 1px 3px oklch(0 0 0 / 0.10),
+    inset 0 1px 0 oklch(1 0 0 / 0.20);
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+  overflow: hidden;
+}
+.chat-send-btn::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    135deg,
+    oklch(1 0 0 / 0) 0%,
+    oklch(1 0 0 / 0.15) 50%,
+    oklch(1 0 0 / 0) 100%
+  );
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+.chat-send-btn:hover:not(:disabled)::after {
+  opacity: 1;
+}
+.chat-send-btn:hover:not(:disabled) {
+  box-shadow:
+    0 4px 20px oklch(0.58 0.22 265 / 0.40),
+    0 1px 4px oklch(0 0 0 / 0.14),
+    inset 0 1px 0 oklch(1 0 0 / 0.20);
+  transform: translateY(-1px);
+}
+.chat-send-btn:active:not(:disabled) {
+  transform: translateY(0) scale(0.96);
+  box-shadow:
+    0 1px 6px oklch(0.58 0.22 265 / 0.20),
+    inset 0 1px 0 oklch(1 0 0 / 0.20);
+}
+.chat-send-btn:disabled {
+  opacity: 0.30;
+  box-shadow: none;
+}
+
+/* ── Chat Stop Button — Pulsing danger gradient ── */
+.chat-stop-btn {
+  background: linear-gradient(135deg, oklch(0.637 0.208 25), oklch(0.656 0.212 354));
+  color: oklch(1 0 0);
+  box-shadow: 0 2px 12px oklch(0.637 0.208 25 / 0.20);
+  animation: chat-stop-pulse 2s ease-in-out infinite;
+  transition: transform 0.15s ease;
+}
+.chat-stop-btn:hover {
+  transform: scale(1.05);
+}
+.chat-stop-btn:active {
+  transform: scale(0.95);
+}
+@keyframes chat-stop-pulse {
+  0%, 100% { box-shadow: 0 2px 12px oklch(0.637 0.208 25 / 0.20); }
+  50% { box-shadow: 0 2px 24px oklch(0.637 0.208 25 / 0.40); }
+}
+
+/* ── Chat Action Button — Subtle, expandable ── */
+.chat-action-btn {
+  height: 28px;
+  width: 28px;
+  border-radius: 8px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: oklch(0.545 0.030 266);
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  cursor: pointer;
+  background: transparent;
+  border: none;
+  position: relative;
+}
+.chat-action-btn:hover {
+  color: oklch(0.232 0.018 270);
+  background: oklch(0 0 0 / 0.05);
+  transform: scale(1.08);
+}
+.chat-action-btn:active {
+  transform: scale(0.95);
+}
+html.dark .chat-action-btn {
+  color: var(--color-text-tertiary);
+}
+html.dark .chat-action-btn:hover {
+  color: var(--color-text-primary);
+  background: oklch(1 0 0 / 0.08);
+}
+
+/* ── Chat Avatar — Gradient with inner glow ── */
+.chat-avatar {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.chat-avatar:hover {
+  transform: scale(1.06);
+}
+.chat-avatar-bot {
+  background: linear-gradient(135deg, oklch(0.58 0.22 265), oklch(0.606 0.219 293));
+  color: oklch(1 0 0);
+  box-shadow:
+    0 2px 8px oklch(0.58 0.22 265 / 0.25),
+    inset 0 1px 0 oklch(1 0 0 / 0.20);
+}
+.chat-avatar-user {
+  background: linear-gradient(135deg, oklch(0.715 0.126 215), oklch(0.58 0.22 265));
+  color: oklch(1 0 0);
+  box-shadow:
+    0 2px 8px oklch(0.58 0.22 265 / 0.20),
+    inset 0 1px 0 oklch(1 0 0 / 0.20);
+}
+html.dark .chat-avatar-bot {
+  box-shadow:
+    0 2px 12px oklch(0.653 0.170 265 / 0.35),
+    inset 0 1px 0 oklch(1 0 0 / 0.10);
+}
+html.dark .chat-avatar-user {
+  box-shadow:
+    0 2px 12px oklch(0.754 0.139 233 / 0.30),
+    inset 0 1px 0 oklch(1 0 0 / 0.10);
+}
+
+/* ── Chat Sidebar Item ── */
+.chat-sidebar-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: 12px;
+  text-align: left;
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  color: oklch(0.545 0.030 266);
+  border: 1px solid transparent;
+  background: transparent;
+}
+.chat-sidebar-item:hover {
+  background: oklch(0 0 0 / 0.03);
+  color: oklch(0.232 0.018 270);
+}
+.chat-sidebar-item-active {
+  background: oklch(0.58 0.22 265 / 0.06);
+  border: 1px solid oklch(0.58 0.22 265 / 0.12);
+  color: oklch(0.58 0.22 265);
+  font-weight: 600;
+  box-shadow: 0 1px 4px oklch(0.58 0.22 265 / 0.06);
+}
+html.dark .chat-sidebar-item {
+  color: var(--color-text-secondary);
+}
+html.dark .chat-sidebar-item:hover {
+  background: oklch(1 0 0 / 0.04);
+  color: var(--color-text-primary);
+}
+html.dark .chat-sidebar-item-active {
+  background: oklch(0.222 0.041 268 / 0.60);
+  border-color: oklch(1 0 0 / 0.08);
+  color: oklch(0.653 0.170 265);
+  box-shadow: inset 0 0 0 1px oklch(0.653 0.170 265 / 0.12), 0 2px 8px oklch(0.653 0.170 265 / 0.06);
+}
+.chat-sidebar-item.chat-sidebar-item-pinned {
+  font-weight: 500;
+  background: oklch(0.58 0.22 265 / 0.03);
+  border: 1px solid oklch(0.58 0.22 265 / 0.06);
+}
+.chat-sidebar-item.chat-sidebar-item-pinned:hover {
+  background: oklch(0.58 0.22 265 / 0.06);
+}
+html.dark .chat-sidebar-item.chat-sidebar-item-pinned {
+  background: oklch(0.653 0.170 265 / 0.06);
+  border-color: oklch(0.653 0.170 265 / 0.08);
+}
+html.dark .chat-sidebar-item.chat-sidebar-item-pinned:hover {
+  background: oklch(0.653 0.170 265 / 0.10);
+}
+
+/* ── Chat Attachment Tag ── */
+.chat-attachment-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 8px;
+  font-size: 0.75rem;
+  background: oklch(0 0 0 / 0.03);
+  border: 1px solid oklch(0 0 0 / 0.06);
+  transition: all 0.15s ease;
+}
+.chat-attachment-tag:hover {
+  background: oklch(0 0 0 / 0.05);
+  border-color: oklch(0 0 0 / 0.10);
+}
+html.dark .chat-attachment-tag {
+  background: oklch(1 0 0 / 0.04);
+  border-color: oklch(1 0 0 / 0.08);
+}
+html.dark .chat-attachment-tag:hover {
+  background: oklch(1 0 0 / 0.07);
+  border-color: oklch(1 0 0 / 0.12);
+}
+
+/* ── Chat Timestamp ── */
+.chat-timestamp {
+  font-size: 0.6875rem;
+  line-height: 1.25rem;
+  color: oklch(0.545 0.030 266);
+  padding: 0 4px;
+  user-select: none;
+  opacity: 0.7;
+  transition: opacity 0.2s ease;
+}
+.group:hover .chat-timestamp,
+.group/message:hover .chat-timestamp {
+  opacity: 1;
+}
+html.dark .chat-timestamp {
+  color: oklch(0.556 0.030 266);
+}
+
+/* ── Chat Model Tag — Pill with accent dot ── */
+.chat-model-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.6875rem;
+  font-weight: 500;
+  color: oklch(0.545 0.030 266);
+  padding: 2px 8px 2px 6px;
+  border-radius: 6px;
+  background: oklch(0 0 0 / 0.03);
+  border: 1px solid oklch(0 0 0 / 0.05);
+  user-select: none;
+  transition: all 0.15s ease;
+}
+.chat-model-tag:hover {
+  background: oklch(0 0 0 / 0.05);
+}
+html.dark .chat-model-tag {
+  color: oklch(0.556 0.030 266);
+  background: oklch(1 0 0 / 0.04);
+  border-color: oklch(1 0 0 / 0.06);
+}
+html.dark .chat-model-tag:hover {
+  background: oklch(1 0 0 / 0.07);
+}
+
+/* ── Thinking Block — Premium amber glass ── */
+.thinking-block {
+  margin-bottom: 6px;
+  border-radius: 12px;
+  border: 1px solid oklch(0.8 0.06 85 / 0.35);
+  background: linear-gradient(
+    135deg,
+    oklch(0.97 0.01 85 / 0.60) 0%,
+    oklch(0.96 0.02 75 / 0.40) 100%
+  );
+  overflow: hidden;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  transition: all 0.2s ease;
+}
+.thinking-block:hover {
+  border-color: oklch(0.8 0.06 85 / 0.50);
+}
+html.dark .thinking-block {
+  border-color: oklch(0.3 0.04 85 / 0.45);
+  background: linear-gradient(
+    135deg,
+    oklch(0.18 0.02 85 / 0.35) 0%,
+    oklch(0.16 0.03 75 / 0.25) 100%
+  );
+}
+html.dark .thinking-block:hover {
+  border-color: oklch(0.35 0.05 85 / 0.55);
+}
+.thinking-block-toggle {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  width: 100%;
+  padding: 8px 12px;
+  font-size: 0.75rem;
+  color: oklch(0.50 0.10 85);
+  cursor: pointer;
+  background: transparent;
+  border: none;
+  text-align: left;
+  transition: background 0.15s ease;
+}
+html.dark .thinking-block-toggle {
+  color: oklch(0.65 0.10 85);
+}
+.thinking-block-toggle:hover {
+  background: oklch(0 0 0 / 0.03);
+}
+html.dark .thinking-block-toggle:hover {
+  background: oklch(1 0 0 / 0.04);
+}
+.thinking-block-label {
+  font-weight: 600;
+  letter-spacing: 0.01em;
+}
+.thinking-block-duration {
+  font-size: 0.6875rem;
+  opacity: 0.5;
+  font-variant-numeric: tabular-nums;
+}
+.thinking-block-content {
+  padding: 4px 12px 10px 24px;
+  font-size: 0.8125rem;
+  line-height: 1.7;
+  color: oklch(0.45 0.06 85);
+  white-space: pre-wrap;
+  word-break: break-word;
+  border-top: 1px solid oklch(0.8 0.06 85 / 0.15);
+  margin-top: 2px;
+  padding-top: 8px;
+}
+html.dark .thinking-block-content {
+  color: oklch(0.65 0.06 85);
+  border-top-color: oklch(0.3 0.04 85 / 0.20);
+}
+
+/* ── Chat Date Separator ── */
+.chat-date-separator {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 0;
+  user-select: none;
+}
+.chat-date-separator::before,
+.chat-date-separator::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    oklch(0 0 0 / 0.08) 20%,
+    oklch(0 0 0 / 0.08) 80%,
+    transparent 100%
+  );
+}
+html.dark .chat-date-separator::before,
+html.dark .chat-date-separator::after {
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    oklch(1 0 0 / 0.10) 20%,
+    oklch(1 0 0 / 0.10) 80%,
+    transparent 100%
+  );
+}
+.chat-date-separator-text {
+  font-size: 0.6875rem;
+  font-weight: 500;
+  color: oklch(0.545 0.030 266);
+  white-space: nowrap;
+  padding: 2px 10px;
+  border-radius: 10px;
+  background: oklch(0 0 0 / 0.03);
+}
+html.dark .chat-date-separator-text {
+  color: oklch(0.556 0.030 266);
+  background: oklch(1 0 0 / 0.04);
+}
+
+/* ── Mermaid Chart — Glass card with skeleton ── */
+.mermaid-chart {
+  margin: 0.75rem 0;
+  border-radius: 14px;
+  border: 1px solid oklch(0 0 0 / 0.06);
+  background: oklch(0.975 0.004 270);
+  overflow: hidden;
+  padding: 20px;
+  box-shadow: 0 1px 4px oklch(0 0 0 / 0.03);
+}
+html.dark .mermaid-chart {
+  background: oklch(0.222 0.041 268 / 0.75);
+  border-color: oklch(1 0 0 / 0.06);
+  box-shadow: inset 0 1px 0 oklch(1 0 0 / 0.04);
+}
+.mermaid-chart-skeleton {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 40px 16px;
+}
+.mermaid-chart-shimmer {
+  width: 80%;
+  height: 60px;
+  border-radius: 8px;
+  background: linear-gradient(
+    90deg,
+    oklch(0 0 0 / 0.04) 25%,
+    oklch(0 0 0 / 0.08) 50%,
+    oklch(0 0 0 / 0.04) 75%
+  );
+  background-size: 200% 100%;
+  animation: mermaid-shimmer 1.5s ease-in-out infinite;
+}
+html.dark .mermaid-chart-shimmer {
+  background: linear-gradient(
+    90deg,
+    oklch(1 0 0 / 0.03) 25%,
+    oklch(1 0 0 / 0.06) 50%,
+    oklch(1 0 0 / 0.03) 75%
+  );
+  background-size: 200% 100%;
+}
+@keyframes mermaid-shimmer {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+.mermaid-chart-error {
+  padding: 12px 16px;
+}
+
+/* ── Article Panel (长文阅读) — Premium reading experience ── */
+.article-panel {
+  width: 480px;
+  min-width: 360px;
+  max-width: 55vw;
+  border-left: 1px solid oklch(0 0 0 / 0.06);
+  background: oklch(0.985 0.002 270);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  position: relative;
+}
+html.dark .article-panel {
+  border-left-color: oklch(1 0 0 / 0.06);
+  background: oklch(0.145 0.015 267);
+}
+.article-panel-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 20px;
+  border-bottom: 1px solid oklch(0 0 0 / 0.06);
+  flex-shrink: 0;
+  background: oklch(0 0 0 / 0.01);
+}
+html.dark .article-panel-header {
+  border-bottom-color: oklch(1 0 0 / 0.06);
+  background: oklch(1 0 0 / 0.01);
+}
+.article-panel-title {
+  font-size: 0.875rem;
+  font-weight: 600;
+  font-family: var(--font-heading);
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.article-panel-title::before {
+  content: '';
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--color-accent-blue), var(--color-accent-purple));
+  box-shadow: 0 0 8px oklch(0.58 0.22 265 / 0.30);
+}
+.article-panel-body {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 24px 28px;
+  font-size: var(--article-font-size, 0.9375rem);
+  line-height: 1.8;
+}
+/* Article progress bar */
+.article-progress {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 2px;
+  background: linear-gradient(90deg, var(--color-accent-blue), var(--color-accent-purple));
+  border-radius: 0 1px 1px 0;
+  transition: width 0.15s ease-out;
+  z-index: 1;
+}
+/* Article word count footer */
+.article-footer {
+  padding: 8px 20px;
+  border-top: 1px solid oklch(0 0 0 / 0.06);
+  font-size: 0.6875rem;
+  color: oklch(0.545 0.030 266);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-shrink: 0;
+}
+html.dark .article-footer {
+  border-top-color: oklch(1 0 0 / 0.06);
+  color: oklch(0.556 0.030 266);
+}
+/* Article TOC sidebar */
+.article-toc {
+  position: absolute;
+  top: 60px;
+  right: 0;
+  width: 180px;
+  max-height: calc(100% - 120px);
+  overflow-y: auto;
+  padding: 12px 8px 12px 0;
+  border-right: 1px solid oklch(0 0 0 / 0.04);
+  opacity: 0;
+  transform: translateX(8px);
+  transition: opacity 0.2s ease, transform 0.2s ease;
+  pointer-events: none;
+  z-index: 2;
+}
+.article-panel:hover .article-toc {
+  opacity: 1;
+  transform: translateX(0);
+  pointer-events: auto;
+}
+.article-toc-item {
+  display: block;
+  padding: 3px 8px;
+  font-size: 0.6875rem;
+  line-height: 1.4;
+  color: oklch(0.545 0.030 266);
+  text-decoration: none;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.article-toc-item:hover {
+  color: oklch(0.58 0.22 265);
+  background: oklch(0.58 0.22 265 / 0.06);
+}
+.article-toc-item[data-level="2"] { padding-left: 8px; }
+.article-toc-item[data-level="3"] { padding-left: 16px; }
+.article-toc-item[data-level="4"] { padding-left: 24px; }
+html.dark .article-toc-item {
+  color: oklch(0.556 0.030 266);
+}
+html.dark .article-toc-item:hover {
+  color: oklch(0.653 0.170 265);
+  background: oklch(0.653 0.170 265 / 0.08);
+}
+/* Article TOC visible (toggle mode) */
+.article-toc-visible {
+  border-bottom: 1px solid oklch(0 0 0 / 0.06);
+  max-height: 200px;
+  overflow-y: auto;
+  padding: 4px 12px 8px;
+  background: oklch(0 0 0 / 0.01);
+}
+html.dark .article-toc-visible {
+  border-bottom-color: oklch(1 0 0 / 0.06);
+  background: oklch(1 0 0 / 0.01);
+}
+
+/* ── Chat Streaming Cursor — Gradient pulse ── */
+@keyframes streaming-cursor {
+  0%, 100% { opacity: 0.3; transform: scaleY(0.8); }
+  50% { opacity: 1; transform: scaleY(1); }
+}
+.chat-cursor {
+  display: inline-block;
+  width: 7px;
+  height: 18px;
+  margin-left: 2px;
+  border-radius: 3px;
+  vertical-align: middle;
+  background: linear-gradient(to bottom, oklch(0.58 0.22 265), oklch(0.606 0.219 293));
+  animation: streaming-cursor 1s ease-in-out infinite;
+  box-shadow: 0 0 8px oklch(0.58 0.22 265 / 0.30);
+}
+html.dark .chat-cursor {
+  background: linear-gradient(to bottom, var(--color-accent-blue), var(--color-accent-purple));
+  box-shadow: 0 0 12px oklch(0.653 0.170 265 / 0.40);
+}
+
+/* ── Chat Code Block — Premium dark glass ── */
+.chat-code-block {
+  border-radius: 14px;
+  overflow: hidden;
+  background: oklch(0.975 0.004 270);
+  border: 1px solid oklch(0 0 0 / 0.06);
+  box-shadow: 0 1px 4px oklch(0 0 0 / 0.03);
+  transition: box-shadow 0.2s ease;
+}
+.chat-code-block:hover {
+  box-shadow: 0 2px 8px oklch(0 0 0 / 0.06);
+}
+html.dark .chat-code-block {
+  background: oklch(0.130 0.015 267 / 0.85);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-color: oklch(1 0 0 / 0.06);
+  box-shadow:
+    inset 0 1px 0 oklch(1 0 0 / 0.04),
+    0 4px 16px oklch(0 0 0 / 0.15);
+}
+html.dark .chat-code-block:hover {
+  box-shadow:
+    inset 0 1px 0 oklch(1 0 0 / 0.06),
+    0 6px 24px oklch(0 0 0 / 0.20);
+}
+.chat-code-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 16px;
+  font-size: 0.75rem;
+  font-family: var(--font-mono);
+  color: oklch(0.545 0.030 266);
+  border-bottom: 1px solid oklch(0 0 0 / 0.05);
+  background: oklch(0 0 0 / 0.015);
+}
+html.dark .chat-code-header {
+  color: var(--color-text-tertiary);
+  border-bottom-color: oklch(1 0 0 / 0.06);
+  background: oklch(1 0 0 / 0.03);
+}
+.chat-code-dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: oklch(0.58 0.22 265);
+  box-shadow: 0 0 6px oklch(0.58 0.22 265 / 0.30);
+}
+html.dark .chat-code-dot {
+  background: var(--color-accent-blue);
+  box-shadow: 0 0 8px var(--color-glow-blue);
+}
+.chat-code-line-count {
+  font-size: 10px;
+  opacity: 0.45;
+  font-variant-numeric: tabular-nums;
+}
+.chat-code-action {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  cursor: pointer;
+  color: oklch(0.545 0.030 266);
+  background: none;
+  border: none;
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-size: inherit;
+  font-family: inherit;
+  transition: all 0.15s ease;
+}
+.chat-code-action:hover {
+  color: oklch(0.232 0.018 270);
+  background: oklch(0 0 0 / 0.05);
+}
+html.dark .chat-code-action {
+  color: var(--color-text-tertiary);
+}
+html.dark .chat-code-action:hover {
+  color: var(--color-text-primary);
+  background: oklch(1 0 0 / 0.08);
+}
+.chat-code-action-success {
+  color: oklch(0.723 0.192 150) !important;
+}
+html.dark .chat-code-action-success {
+  color: var(--color-accent-green) !important;
+}
+.chat-code-highlighted {
+  padding: 0.75rem 1rem;
+  overflow-x: auto;
+  font-size: 0.75rem;
+  font-family: var(--font-mono);
+  line-height: 1.5rem;
+}
+.chat-code-highlighted pre {
+  background: transparent !important;
+  padding: 0 !important;
+  margin: 0 !important;
+}
+.chat-code-raw {
+  display: flex;
+}
+.chat-code-line-numbers {
+  flex-shrink: 0;
+  padding: 0.75rem 0.5rem 0.75rem 1rem;
+  text-align: right;
+  font-size: 0.75rem;
+  line-height: 1.5rem;
+  font-family: var(--font-mono);
+  min-width: 2.5rem;
+  color: oklch(0.545 0.030 266);
+  opacity: 0.45;
+  background: oklch(0 0 0 / 0.015);
+  user-select: none;
+}
+html.dark .chat-code-line-numbers {
+  color: var(--color-text-tertiary);
+  background: oklch(1 0 0 / 0.02);
+}
+.chat-code-pre {
+  flex: 1;
+  padding: 0.75rem 1rem;
+  overflow-x: auto;
+  font-size: 0.75rem;
+  font-family: var(--font-mono);
+  line-height: 1.5rem;
+  white-space: pre;
+  color: oklch(0.232 0.018 270);
+  margin: 0;
+}
+html.dark .chat-code-pre {
+  color: var(--color-text-primary);
+}
+.chat-code-expand-overlay {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 3rem;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  cursor: pointer;
+  background: linear-gradient(transparent, oklch(0.975 0.004 270));
+}
+html.dark .chat-code-expand-overlay {
+  background: linear-gradient(transparent, oklch(0.130 0.015 267 / 0.85));
+}
+.chat-code-expand-btn {
+  font-size: 0.75rem;
+  padding: 2px 12px;
+  border-radius: 100px;
+  color: oklch(0.58 0.22 265);
+  background: oklch(0 0 0 / 0.04);
+  margin-bottom: 8px;
+  transition: all 0.15s ease;
+}
+.chat-code-expand-btn:hover {
+  background: oklch(0.58 0.22 265 / 0.08);
+}
+html.dark .chat-code-expand-btn {
+  color: oklch(0.653 0.170 265);
+  background: oklch(1 0 0 / 0.06);
+}
+html.dark .chat-code-expand-btn:hover {
+  background: oklch(0.653 0.170 265 / 0.12);
+}
+
+/* ── Chat Aurora Blobs — Light mode: subtle hints, Dark mode: vivid ── */
+html.dark .chat-aurora-blue {
+  background: radial-gradient(circle, oklch(0.653 0.170 265 / 0.25) 0%, oklch(0.653 0.170 265 / 0.08) 40%, transparent 70%) !important;
+}
+html.dark .chat-aurora-purple {
+  background: radial-gradient(circle, oklch(0.709 0.159 294 / 0.20) 0%, oklch(0.709 0.159 294 / 0.06) 40%, transparent 65%) !important;
+}
+html.dark .chat-aurora-cyan {
+  background: radial-gradient(circle, oklch(0.754 0.139 233 / 0.15) 0%, transparent 55%) !important;
+}
+
+/* ── Chat Shine Button — CTA with flowing light ── */
+.btn-shine {
+  position: relative;
+  overflow: hidden;
+}
+.btn-shine::after {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: linear-gradient(
+    to right,
+    oklch(1 0 0 / 0) 0%,
+    oklch(1 0 0 / 0.12) 45%,
+    oklch(1 0 0 / 0.25) 50%,
+    oklch(1 0 0 / 0.12) 55%,
+    oklch(1 0 0 / 0) 100%
+  );
+  transform: rotate(30deg) translateX(-150%);
+  animation: btn-shine-flow 3s ease-in-out infinite;
+}
+@keyframes btn-shine-flow {
+  0%, 100% { transform: rotate(30deg) translateX(-150%); }
+  50% { transform: rotate(30deg) translateX(150%); }
+}
+
+/* ── Chat Message Entry Animation ── */
+@keyframes chat-msg-enter {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+.chat-msg-animate {
+  animation: chat-msg-enter 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* ── Chat Scroll-to-Bottom Button ── */
+.chat-scroll-btn {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 16px;
+  border-radius: 100px;
+  font-size: 0.75rem;
+  font-weight: 500;
+  cursor: pointer;
+  background: oklch(1 0 0);
+  border: 1px solid oklch(0 0 0 / 0.08);
+  box-shadow:
+    0 2px 8px oklch(0 0 0 / 0.06),
+    0 4px 16px oklch(0 0 0 / 0.03);
+  color: oklch(0.545 0.030 266);
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+.chat-scroll-btn:hover {
+  transform: translateY(-1px) scale(1.03);
+  box-shadow:
+    0 4px 12px oklch(0 0 0 / 0.08),
+    0 8px 24px oklch(0 0 0 / 0.04);
+  color: oklch(0.58 0.22 265);
+  border-color: oklch(0.58 0.22 265 / 0.20);
+}
+html.dark .chat-scroll-btn {
+  background: oklch(0.222 0.041 268 / 0.85);
+  border-color: oklch(1 0 0 / 0.10);
+  box-shadow:
+    0 2px 8px oklch(0 0 0 / 0.20),
+    0 4px 16px oklch(0 0 0 / 0.10);
+}
+html.dark .chat-scroll-btn:hover {
+  border-color: oklch(0.653 0.170 265 / 0.30);
+  color: oklch(0.653 0.170 265);
+}
+
+/* ── Chat Empty State ── */
+.chat-empty-icon {
+  width: 96px;
+  height: 96px;
+  border-radius: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: oklch(0.58 0.22 265 / 0.06);
+  border: 1px solid oklch(0.58 0.22 265 / 0.10);
+  box-shadow: 0 8px 32px oklch(0.58 0.22 265 / 0.08);
+}
+html.dark .chat-empty-icon {
+  background: oklch(0.653 0.170 265 / 0.08);
+  border-color: oklch(0.653 0.170 265 / 0.12);
+  box-shadow: 0 8px 32px oklch(0.653 0.170 265 / 0.12);
+}
+
+/* ── Chat Action Bar — Hover-reveal with smooth transition ── */
+.chat-action-bar {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  opacity: 1;
+  transform: translateY(0);
+  transition: opacity 0.25s ease, transform 0.25s ease;
+}
+
+/* ── Chat Action Button Danger — Delete ── */
+.chat-action-btn-danger:hover {
+  color: oklch(0.637 0.208 25) !important;
+  background: oklch(0.637 0.208 25 / 0.08) !important;
+}
+html.dark .chat-action-btn-danger:hover {
+  color: oklch(0.577 0.245 27) !important;
+  background: oklch(0.577 0.245 27 / 0.12) !important;
+}
+
+/* ── Chat Model Selector — Premium dropdown ── */
+.chat-model-selector-trigger {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: 10px;
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: oklch(0.58 0.22 265);
+  background: oklch(0.58 0.22 265 / 0.06);
+  border: 1px solid oklch(0.58 0.22 265 / 0.10);
+  cursor: pointer;
+  transition: all 0.2s ease;
+  width: 100%;
+}
+.chat-model-selector-trigger:hover {
+  background: oklch(0.58 0.22 265 / 0.10);
+  border-color: oklch(0.58 0.22 265 / 0.18);
+  box-shadow: 0 2px 8px oklch(0.58 0.22 265 / 0.10);
+}
+html.dark .chat-model-selector-trigger {
+  color: oklch(0.653 0.170 265);
+  background: oklch(0.653 0.170 265 / 0.08);
+  border-color: oklch(0.653 0.170 265 / 0.15);
+}
+html.dark .chat-model-selector-trigger:hover {
+  background: oklch(0.653 0.170 265 / 0.14);
+  border-color: oklch(0.653 0.170 265 / 0.25);
+  box-shadow: 0 2px 12px oklch(0.653 0.170 265 / 0.15);
+}
+
+/* ── Model Selector Popover ── */
+.model-selector-popover {
+  background: oklch(1 0 0);
+  border: 1px solid oklch(0 0 0 / 0.06);
+  box-shadow: 0 12px 40px oklch(0 0 0 / 0.12), 0 0 0 1px oklch(0 0 0 / 0.04);
+}
+html.dark .model-selector-popover {
+  background: oklch(0.178 0.025 267);
+  border-color: oklch(1 0 0 / 0.08);
+  box-shadow: 0 12px 40px oklch(0 0 0 / 0.40), 0 0 0 1px oklch(1 0 0 / 0.06);
+}
+
+/* ── Chat Inline Image Card ── */
+.chat-inline-image {
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid oklch(0 0 0 / 0.06);
+  box-shadow: 0 2px 8px oklch(0 0 0 / 0.04);
+  transition: all 0.2s ease;
+  cursor: pointer;
+}
+.chat-inline-image:hover {
+  box-shadow: 0 4px 16px oklch(0 0 0 / 0.08);
+  transform: scale(1.01);
+}
+html.dark .chat-inline-image {
+  border-color: oklch(1 0 0 / 0.08);
+}
+html.dark .chat-inline-image:hover {
+  box-shadow: 0 4px 20px oklch(0 0 0 / 0.20);
+}
+
+/* ===================================================================
+   Reduced Motion
+   =================================================================== */
+@media (prefers-reduced-motion: reduce) {
+  .animate-aurora-blue,
+  .animate-aurora-purple,
+  .animate-aurora-orange,
+  .animate-aurora-cyan,
+  .animate-aurora-breathe,
+  .animate-float,
+  .animate-float-slow,
+  .animate-float-card,
+  .animate-glow-pulse,
+  .animate-breathe,
+  .animate-fade-in-up {
+    animation: none;
+  }
+
+  .animate-fade-in-up {
+    opacity: 1;
+    transform: none;
+  }
+
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

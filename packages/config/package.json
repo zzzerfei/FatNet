@@ -1,0 +1,14 @@
+{
+  "name": "@fatnet/config",
+  "version": "0.0.0",
+  "private": true,
+  "type": "commonjs",
+  "exports": {
+    ".": "./dist/index.js"
+  },
+  "scripts": {},
+  "dependencies": {
+    "zod": "^3.24.0",
+    "dotenv": "^16.4.0"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "name": "@fatnet/shared-schemas",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./endpoints/admin": "./src/endpoints/admin.ts",
+    "./endpoints/auth": "./src/endpoints/auth.ts",
+    "./endpoints/app": "./src/endpoints/app.ts",
+    "./endpoints/user-center": "./src/endpoints/user-center.ts"
+  },
+  "scripts": {},
+  "dependencies": {
+    "zod": "^3.24.0"
+  }
+}
