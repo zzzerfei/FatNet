@@ -23,15 +23,8 @@ import { AuthGuard } from '../auth/auth.guard';
 import { CurrentUser } from '../auth/current-user.decorator';
 import { ChatService } from './chat.service';
 import { MinioService } from './minio.service';
+import { FileParseService } from '../common/file-parse.service';
 import { LoggerService } from '@fatnet-service/logger';
-import { ServiceClient } from '@fatnet-service/http-client';
-import { config } from '@fatnet/config';
-
-const aiClient = new ServiceClient({
-  baseURL: config.AI_SERVICE_URL,
-  token: config.SERVICE_TOKEN,
-  timeout: 30000,
-});
 
 @Controller('chat')
 @UseGuards(AuthGuard)
@@ -40,6 +33,7 @@ export class ChatController {
     @Inject(ChatService) private readonly chatService: ChatService,
     @Inject(MinioService) private readonly minioService: MinioService,
     @Inject(LoggerService) private readonly logger: LoggerService,
+    @Inject(FileParseService) private readonly fileParseService: FileParseService,
   ) {}
 
   @Get('conversations')
@@ -248,11 +242,10 @@ export class ChatController {
     }
 
     try {
-      const result = await aiClient.post<{ text: string; pages?: number }>('/parse-file', {
-        file_url: body.fileUrl,
-        file_type: body.fileType,
+      const result = await this.fileParseService.parseFromUrl(body.fileUrl, {
+        fileType: body.fileType,
       });
-      return { success: true, data: result ?? { text: '' } };
+      return { success: true, data: { text: result.text } };
     } catch (err) {
       this.logger.warn('File preview failed', { error: String(err) });
       throw new BadRequestException({

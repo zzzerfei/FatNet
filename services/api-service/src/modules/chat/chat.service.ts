@@ -16,6 +16,7 @@ import { ChatConfigService } from '../admin/chat-config.service';
 import { LoggerService } from '@fatnet-service/logger';
 import { PROMPT_KEYS } from '@fatnet/shared-schemas';
 import { MinioService } from './minio.service';
+import { FileParseService } from '../common/file-parse.service';
 import { trimContext, estimateTokens } from './context';
 import type { ContextInfo } from './context';
 
@@ -44,6 +45,7 @@ export class ChatService {
     @Inject(LoggerService) private readonly logger: LoggerService,
     @Inject(MinioService) private readonly minioService: MinioService,
     @Inject(ChatConfigService) private readonly chatConfigService: ChatConfigService,
+    @Inject(FileParseService) private readonly fileParseService: FileParseService,
   ) {
     this.redis = config.REDIS_URL ? new Redis(config.REDIS_URL) : null;
   }
@@ -442,7 +444,7 @@ export class ChatService {
             apiKeyEnc: userConfig.apiKeyEnc,
             baseUrl: userConfig.baseUrl,
             modelName: userConfig.modelName,
-          } as typeof conv.modelConfig;
+          } as any;
         }
       }
     }
@@ -553,28 +555,21 @@ export class ChatService {
         })),
       });
 
-      const MAX_PARSED_LENGTH = 8000;
       const parsedTexts: string[] = [];
 
       for (const doc of documentAttachments) {
         try {
-          // 使用 presigned URL，确保 ai-service 可以访问 MinIO 中的文件
-          const signedUrl = await this.minioService.getSignedUrlFromUrl(doc.url);
-          const result = await aiClient.post<{ text: string }>('/parse-file', {
-            file_url: signedUrl,
-            file_type: doc.fileType,
+          const result = await this.fileParseService.parseFromUrl(doc.url, {
+            fileType: doc.fileType,
+            maxLength: 30000,
           });
-          if (result?.text) {
-            const truncated =
-              result.text.length > MAX_PARSED_LENGTH
-                ? result.text.slice(0, MAX_PARSED_LENGTH)
-                : result.text;
-            parsedTexts.push(truncated);
+          if (result.text) {
+            parsedTexts.push(result.text);
             this.logger.info('Document parsed successfully', {
               conversationId: convId,
               fileName: doc.fileName,
-              parsedLength: result.text.length,
-              truncated: result.text.length > MAX_PARSED_LENGTH,
+              parsedLength: result.originalLength,
+              truncated: result.truncated,
             });
           }
         } catch (err) {

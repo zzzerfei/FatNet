@@ -1,10 +1,4 @@
-import {
-  ExceptionFilter,
-  Catch,
-  ArgumentsHost,
-  HttpException,
-  HttpStatus,
-} from '@nestjs/common';
+import { ExceptionFilter, Catch, ArgumentsHost, HttpException, HttpStatus } from '@nestjs/common';
 import type { Response } from 'express';
 import { LoggerService } from '@fatnet-service/logger';
 import type { ErrorResponse } from '@fatnet/shared-schemas';
@@ -31,8 +25,22 @@ export class AllExceptionsFilter implements ExceptionFilter {
         message = exceptionResponse;
       } else {
         const body = exceptionResponse as Record<string, unknown>;
-        code = (body.code as string) || 'SERVICE_UNAVAILABLE';
-        message = (body.message as string) || '未知错误';
+        // NestJS 内置 HttpException 返回 { statusCode, message, error }，无 code 字段
+        // 需要根据 statusCode 映射到正确的 error code
+        if (body.code && typeof body.code === 'string') {
+          code = body.code;
+        } else if (status === 401) {
+          code = 'AUTH_ERROR';
+        } else if (status === 403) {
+          code = 'AUTH_ERROR';
+        } else {
+          code = 'SERVICE_UNAVAILABLE';
+        }
+        // NestJS 内置异常的 message 可能是 string 或 string[]
+        const rawMessage = body.message;
+        message = Array.isArray(rawMessage)
+          ? rawMessage.join('; ')
+          : (rawMessage as string) || '未知错误';
         detail = body.detail;
       }
 
@@ -42,7 +50,11 @@ export class AllExceptionsFilter implements ExceptionFilter {
 
       return response.status(finalStatus).json({
         success: false,
-        error: { code, message, ...(detail !== undefined ? { detail } : {}) } satisfies ErrorResponse,
+        error: {
+          code,
+          message,
+          ...(detail !== undefined ? { detail } : {}),
+        } satisfies ErrorResponse,
       });
     }
 
@@ -50,6 +62,32 @@ export class AllExceptionsFilter implements ExceptionFilter {
       error: exception instanceof Error ? exception.message : String(exception),
       stack: exception instanceof Error ? exception.stack : undefined,
     });
+
+    // Prisma 验证错误 → 400
+    const isPrismaValidationError =
+      exception instanceof Error && exception.name === 'PrismaClientValidationError';
+    const isPrismaKnownError =
+      exception instanceof Error && exception.name === 'PrismaClientKnownRequestError';
+
+    if (isPrismaValidationError) {
+      return response.status(HttpStatus.BAD_REQUEST).json({
+        success: false,
+        error: {
+          code: 'INVALID_PARAMS',
+          message: '请求参数无效',
+        } satisfies ErrorResponse,
+      });
+    }
+
+    if (isPrismaKnownError) {
+      return response.status(HttpStatus.BAD_REQUEST).json({
+        success: false,
+        error: {
+          code: 'DB_ERROR',
+          message: '数据库操作失败',
+        } satisfies ErrorResponse,
+      });
+    }
 
     return response.status(HttpStatus.INTERNAL_SERVER_ERROR).json({
       success: false,

@@ -34,6 +34,7 @@ export class AuthService {
   }
 
   async getAccessToken(code: string): Promise<string> {
+    // eslint-disable-next-line no-restricted-globals -- GitHub OAuth 外部 API，ServiceClient 不适用
     const res = await fetch('https://github.com/login/oauth/access_token', {
       method: 'POST',
       headers: {
@@ -56,6 +57,7 @@ export class AuthService {
   }
 
   async getGitHubUser(accessToken: string): Promise<GitHubUser> {
+    // eslint-disable-next-line no-restricted-globals -- GitHub API 外部调用，ServiceClient 不适用
     const res = await fetch('https://api.github.com/user', {
       headers: {
         Authorization: `Bearer ${accessToken}`,

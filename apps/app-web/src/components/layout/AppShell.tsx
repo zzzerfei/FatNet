@@ -211,7 +211,9 @@ export function AppShell({ children }: AppShellProps) {
       {/* ── Main Content ── */}
       <main
         className={
-          isHome ? 'min-h-0 flex-1 overflow-y-auto' : 'min-h-0 flex-1 overflow-hidden pt-14'
+          isHome
+            ? 'min-h-0 flex-1 overflow-y-auto'
+            : 'min-h-0 flex-1 overflow-y-auto pt-14 bg-[#F8F9FE]'
         }
       >
         {children}

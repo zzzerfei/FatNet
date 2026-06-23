@@ -1,0 +1,18 @@
+export const RESUME = {
+  upload: '/interview/resume/upload',
+  create: '/interview/resume/create',
+  list: '/interview/resume/list',
+  detail: (id: string) => `/interview/resume/${id}`,
+  updateData: (id: string) => `/interview/resume/${id}/data`,
+  delete: (id: string) => `/interview/resume/${id}`,
+  analyze: (id: string) => `/interview/resume/${id}/analyze`,
+  analysis: (id: string) => `/interview/resume/${id}/analysis`,
+  applySuggestion: (id: string) => `/interview/resume/${id}/apply-suggestion`,
+  reparse: (id: string) => `/interview/resume/${id}/reparse`,
+  preview: (id: string) => `/interview/resume/${id}/preview`,
+  exportPdf: (id: string) => `/interview/resume/${id}/export-pdf`,
+  templates: '/interview/resume/templates',
+  avatar: (id: string) => `/interview/resume/${id}/avatar`,
+  previewMarkdown: '/interview/resume/preview/markdown',
+  optimizeContent: (id: string) => `/interview/resume/${id}/optimize-content`,
+} as const;

@@ -21,6 +21,8 @@ model User {
 
   conversations    Conversation[]
   userModelConfigs UserModelConfig[]
+  resumes          Resume[]
+  interviewSessions InterviewSession[]
 
   @@unique([provider, providerId])
   @@map("users")
@@ -184,4 +186,519 @@ model ChatConfig {
   updatedAt DateTime @updatedAt @map("updated_at")
 
   @@map("chat_configs")
+}
+
+// ── 简历管理 ──
+
+model Resume {
+  id        String   @id @default(cuid())
+  userId    String   @map("user_id")
+  name      String?
+  fileUrl   String?  @map("file_url")
+  rawText   String?  @map("raw_text") @db.Text
+  status    String   @default("UPLOADING") // UPLOADING | PARSING | PARSED | FAILED | EDITING
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  user     User            @relation(fields: [userId], references: [id])
+  resumeData  ResumeData?
+  analysis    ResumeAnalysis?
+
+  @@index([userId, createdAt(sort: Desc)])
+  @@map("resumes")
+}
+
+model ResumeData {
+  id              String   @id @default(cuid())
+  resumeId        String   @unique @map("resume_id")
+  basicInfo       Json     @map("basic_info")
+  workExperiences Json     @map("work_experiences")
+  educations      Json
+  skills          Json
+  projects        Json
+  certifications  Json?    @map("certifications")
+  customSections  Json?    @map("custom_sections")
+  sectionOrder    Json?    @map("section_order")
+  templateCode    String?  @map("template_code")
+  themeConfig     Json?    @map("theme_config")
+  updatedAt       DateTime @updatedAt @map("updated_at")
+
+  resume Resume @relation(fields: [resumeId], references: [id], onDelete: Cascade)
+
+  @@map("resume_data")
+}
+
+model ResumeAnalysis {
+  id            String   @id @default(cuid())
+  resumeId      String   @unique @map("resume_id")
+  overallScore  Int?     @map("overall_score")
+  overallComment String? @map("overall_comment") @db.Text
+  itemAnalyses  Json     @map("item_analyses")
+  suggestions   Json
+  directionCode String?  @map("direction_code")
+  createdAt     DateTime @default(now()) @map("created_at")
+
+  resume Resume @relation(fields: [resumeId], references: [id], onDelete: Cascade)
+
+  @@map("resume_analyses")
+}
+
+model ResumeTemplate {
+  id           String   @id @default(cuid())
+  code         String   @unique
+  name         String
+  description  String?  @db.Text
+  htmlTemplate String   @map("html_template") @db.Text
+  cssTemplate  String   @map("css_template") @db.Text
+  layout       String   @default("single-column") // single-column | sidebar | two-column
+  style        String   @default("line") // line | block | icon | rounded
+  themeColor   String   @default("#2D3436") @map("theme_color")
+  thumbnailUrl String?  @map("thumbnail_url")
+  isActive     Boolean  @default(true) @map("is_active")
+  sortOrder    Int      @default(0) @map("sort_order")
+  createdAt    DateTime @default(now()) @map("created_at")
+  updatedAt    DateTime @updatedAt @map("updated_at")
+
+  @@index([isActive, sortOrder])
+  @@map("resume_templates")
+}
+
+// ── 面试核心 ──
+
+enum InterviewSessionStatus {
+  CREATED
+  IN_PROGRESS
+  PAUSED
+  ENDED
+  DELETED
+}
+
+enum InterviewMessageRole {
+  AI
+  USER
+}
+
+enum PromptType {
+  INTERVIEW_PERSONA
+  INTERVIEW_CHAT
+  RESUME_PARSE
+  RESUME_ANALYSIS
+  REPORT_GENERATE
+  RESUME_OPTIMIZE
+  ANSWER_ANALYSIS
+  BEST_ANSWER
+  TEMPLATE_GENERATE
+  TEMPLATE_OPTIMIZE
+  RESUME_CONTENT_OPTIMIZE
+}
+
+model DirectionCategory {
+  id        String   @id @default(uuid())
+  code      String   @unique
+  name      String
+  icon      String?
+  sortOrder Int      @default(0) @map("sort_order")
+  enabled   Boolean  @default(true)
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  directions InterviewDirection[]
+
+  @@map("direction_categories")
+}
+
+model InterviewDirection {
+  id                String   @id @default(uuid())
+  code              String   @unique
+  name              String
+  categoryCode      String   @map("category_code")
+  industry          String   @default("互联网/IT") @map("industry")
+  category          String   @default("技术") @map("category")
+  description       String?  @map("description")
+  icon              String?
+  color             String?
+  promptId          String?  @map("prompt_id")
+  knowledgeMap      Json     @map("knowledge_map")
+  scoringDimensions Json     @map("scoring_dimensions")
+  levelRules        Json     @map("level_rules")
+  minRounds         Int      @default(8) @map("min_rounds")
+  maxRounds         Int      @default(12) @map("max_rounds")
+  maxProbe          Int      @default(3) @map("max_probe")
+  timeout           Int      @default(180)
+  sortOrder         Int      @default(0) @map("sort_order")
+  isActive          Boolean  @default(true) @map("is_active")
+  createdBy         String?  @map("created_by")
+  isSystem          Boolean  @default(true) @map("is_system")
+  createdAt         DateTime @default(now()) @map("created_at")
+  updatedAt         DateTime @updatedAt @map("updated_at")
+
+  directionCategory DirectionCategory @relation(fields: [categoryCode], references: [code])
+
+  knowledgePoints     KnowledgePoint[]
+  interviewModeDirs   InterviewModeDirection[]
+  systemPromptDirs    SystemPromptDirection[]
+  scoringRuleDirs     ScoringRuleDirection[]
+  skillTrackings      SkillTracking[]
+  userDirections      UserDirection[]
+
+  @@index([isActive, sortOrder])
+  @@map("interview_directions")
+}
+
+model InterviewSession {
+  id            String                @id @default(uuid())
+  userId        String                @map("user_id")
+  directionCode String                @map("direction_code")
+  resumeId      String?               @map("resume_id")
+  jdText        String?               @map("jd_text") @db.Text
+  status        InterviewSessionStatus @default(CREATED)
+  currentRound  Int                   @default(0) @map("current_round")
+  maxRounds     Int                   @default(10) @map("max_rounds")
+  totalScore    Decimal?              @map("total_score") @db.Decimal
+  level         String?
+  checkpointId  String?               @map("checkpoint_id")
+  metadata      Json?
+  createdAt     DateTime              @default(now()) @map("created_at")
+  updatedAt     DateTime              @updatedAt @map("updated_at")
+
+  user     User                @relation(fields: [userId], references: [id])
+  messages InterviewMessage[]
+  report   InterviewReport?
+  scores   InterviewScore[]
+
+  modeId                  String?   @map("mode_id")
+  mode                    InterviewMode? @relation(fields: [modeId], references: [id])
+  difficulty              String    @default("medium")
+  knowledgePointsSnapshot Json      @default("[]") @map("knowledge_points_snapshot")
+  aiSessionId             String?   @map("ai_session_id")
+  totalQuestions          Int?      @map("total_questions")
+  followupQuestions       Int?      @map("followup_questions")
+  startedAt               DateTime? @map("started_at")
+  endedAt                 DateTime? @map("ended_at")
+  duration                Int?
+
+  @@index([userId, createdAt(sort: Desc)])
+  @@index([directionCode])
+  @@map("interview_sessions")
+}
+
+model InterviewMessage {
+  id           String              @id @default(uuid())
+  sessionId    String              @map("session_id")
+  round        Int
+  role         InterviewMessageRole
+  content      String              @db.Text
+  audioUrl     String?             @map("audio_url")
+  score        Decimal?            @db.Decimal
+  comment      String?             @db.Text
+  analysis     Json?
+  bestAnswer   String?             @map("best_answer") @db.Text
+  followupType String?             @map("followup_type")
+  topic        String?
+  metadata     Json?
+  createdAt    DateTime            @default(now()) @map("created_at")
+
+  session InterviewSession @relation(fields: [sessionId], references: [id], onDelete: Cascade)
+
+  @@index([sessionId, round])
+  @@map("interview_messages")
+}
+
+model InterviewReport {
+  id         String   @id @default(uuid())
+  sessionId  String   @unique @map("session_id")
+  totalScore Decimal  @map("total_score") @db.Decimal
+  level      String
+  dimensions Json
+  summary    String?  @db.Text
+  suggestions Json
+  createdAt  DateTime @default(now()) @map("created_at")
+
+  session InterviewSession @relation(fields: [sessionId], references: [id], onDelete: Cascade)
+
+  @@map("interview_reports")
+}
+
+model DirectionLevel {
+  id            String   @id @default(uuid())
+  userId        String   @map("user_id")
+  directionCode String   @map("direction_code")
+  level         String
+  weightedScore Decimal? @map("weighted_score") @db.Decimal
+  recentScores  Json?
+  updatedAt     DateTime @updatedAt @map("updated_at")
+
+  @@unique([userId, directionCode])
+  @@map("direction_levels")
+}
+
+model InterviewGoal {
+  id         String   @id @default(uuid())
+  userId     String   @unique @map("user_id")
+  targetDate DateTime @map("target_date")
+  createdAt  DateTime @default(now()) @map("created_at")
+  updatedAt  DateTime @updatedAt @map("updated_at")
+
+  @@map("interview_goals")
+}
+
+// ── 面试核心扩展（M01 Schema Migration） ──
+
+model KnowledgePoint {
+  id          String   @id @default(cuid())
+  directionId String   @map("direction_id")
+  direction   InterviewDirection @relation(fields: [directionId], references: [id], onDelete: Cascade)
+  name        String
+  category    String
+  difficulty  String   @default("medium")
+  description String?
+  sortOrder   Int      @default(0) @map("sort_order")
+  createdAt   DateTime @default(now()) @map("created_at")
+  updatedAt   DateTime @updatedAt @map("updated_at")
+
+  skillTrackings  SkillTracking[]
+  interviewScores InterviewScore[]
+
+  @@unique([directionId, name])
+  @@index([directionId, category])
+  @@map("knowledge_points")
+}
+
+model InterviewMode {
+  id               String   @id @default(cuid())
+  code             String   @unique
+  name             String
+  description      String?
+  durationMin      Int      @default(20) @map("duration_min")
+  durationMax      Int      @default(30) @map("duration_max")
+  status           String   @default("active")
+  isDefault        Boolean  @default(false) @map("is_default")
+  createdAt        DateTime @default(now()) @map("created_at")
+  updatedAt        DateTime @updatedAt @map("updated_at")
+
+  promptTemplateId String? @map("prompt_template_id")
+  scoringRuleId    String? @map("scoring_rule_id")
+
+  promptTemplate SystemPromptTemplate? @relation(fields: [promptTemplateId], references: [id])
+  scoringRule    ScoringRule?          @relation(fields: [scoringRuleId], references: [id])
+
+  directions InterviewModeDirection[]
+  sessions   InterviewSession[]
+
+  @@map("interview_modes")
+}
+
+model InterviewModeDirection {
+  id          String        @id @default(cuid())
+  modeId      String        @map("mode_id")
+  mode        InterviewMode @relation(fields: [modeId], references: [id], onDelete: Cascade)
+  directionId String        @map("direction_id")
+  direction   InterviewDirection @relation(fields: [directionId], references: [id], onDelete: Cascade)
+
+  @@unique([modeId, directionId])
+  @@map("interview_mode_directions")
+}
+
+model SystemPromptTemplate {
+  id                String   @id @default(cuid())
+  name              String
+  personaPrompt     String   @default("") @map("persona_prompt") @db.Text
+  questioningPrompt String   @default("") @map("questioning_prompt") @db.Text
+  followupPrompt    String   @default("") @map("followup_prompt") @db.Text
+  scoringPrompt     String   @default("") @map("scoring_prompt") @db.Text
+  closingPrompt     String   @default("") @map("closing_prompt") @db.Text
+  reverseAskPrompt  String   @default("") @map("reverse_ask_prompt") @db.Text
+  variables         Json     @default("[]")
+  status            String   @default("active")
+  isDefault         Boolean  @default(false) @map("is_default")
+  createdAt         DateTime @default(now()) @map("created_at")
+  updatedAt         DateTime @updatedAt @map("updated_at")
+
+  directions SystemPromptDirection[]
+  modeReferences InterviewMode[]
+
+  @@map("system_prompt_templates")
+}
+
+model SystemPromptDirection {
+  id          String                @id @default(cuid())
+  promptId    String                @map("prompt_id")
+  prompt      SystemPromptTemplate  @relation(fields: [promptId], references: [id], onDelete: Cascade)
+  directionId String                @map("direction_id")
+  direction   InterviewDirection    @relation(fields: [directionId], references: [id], onDelete: Cascade)
+
+  @@unique([promptId, directionId])
+  @@map("system_prompt_directions")
+}
+
+model ScoringRule {
+  id              String   @id @default(cuid())
+  name            String
+  dimensions      Json     @default("[]")
+  gradeThresholds Json     @default("{}") @map("grade_thresholds")
+  passScore       Int      @default(60) @map("pass_score")
+  status          String   @default("active")
+  isDefault       Boolean  @default(false) @map("is_default")
+  createdAt       DateTime @default(now()) @map("created_at")
+  updatedAt       DateTime @updatedAt @map("updated_at")
+
+  directions ScoringRuleDirection[]
+  modeReferences InterviewMode[]
+
+  @@map("scoring_rules")
+}
+
+model ScoringRuleDirection {
+  id          String       @id @default(cuid())
+  ruleId      String       @map("rule_id")
+  rule        ScoringRule  @relation(fields: [ruleId], references: [id], onDelete: Cascade)
+  directionId String       @map("direction_id")
+  direction   InterviewDirection @relation(fields: [directionId], references: [id], onDelete: Cascade)
+
+  @@unique([ruleId, directionId])
+  @@map("scoring_rule_directions")
+}
+
+model InterviewScore {
+  id               String   @id @default(cuid())
+  sessionId        String   @map("session_id")
+  session          InterviewSession @relation(fields: [sessionId], references: [id], onDelete: Cascade)
+  knowledgePointId String?  @map("knowledge_point_id")
+  knowledgePoint   KnowledgePoint? @relation(fields: [knowledgePointId], references: [id])
+  dimension        String
+  score            Int
+  feedback         String?  @db.Text
+  createdAt        DateTime @default(now()) @map("created_at")
+
+  @@index([sessionId])
+  @@index([sessionId, dimension])
+  @@map("interview_scores")
+}
+
+model SkillTracking {
+  id               String   @id @default(cuid())
+  userId           String   @map("user_id")
+  directionId      String   @map("direction_id")
+  direction        InterviewDirection @relation(fields: [directionId], references: [id])
+  knowledgePointId String   @map("knowledge_point_id")
+  knowledgePoint   KnowledgePoint @relation(fields: [knowledgePointId], references: [id])
+  mastery          Int      @default(0)
+  totalPractice    Int      @default(0) @map("total_practice")
+  passPractice     Int      @default(0) @map("pass_practice")
+  lastPracticeAt   DateTime? @map("last_practice_at")
+  source           String   @default("none")
+  sourceDetail     String?  @map("source_detail")
+  createdAt        DateTime @default(now()) @map("created_at")
+  updatedAt        DateTime @updatedAt @map("updated_at")
+
+  @@unique([userId, knowledgePointId])
+  @@index([userId, directionId])
+  @@map("skill_trackings")
+}
+
+model UserDirection {
+  id          String    @id @default(cuid())
+  userId      String    @map("user_id")
+  directionId String    @map("direction_id")
+  direction   InterviewDirection @relation(fields: [directionId], references: [id])
+  targetGoal  String?   @map("target_goal")
+  deadline    DateTime?
+  isPrimary   Boolean   @default(false) @map("is_primary")
+  createdAt   DateTime  @default(now()) @map("created_at")
+  updatedAt   DateTime  @updatedAt @map("updated_at")
+
+  @@unique([userId, directionId])
+  @@map("user_directions")
+}
+
+// ── 面试管理后台 ──
+
+model PromptTemplate {
+  id        String     @id @default(uuid())
+  type      PromptType
+  name      String
+  content   String     @db.Text
+  variables Json?
+  version   Int        @default(1)
+  isActive  Boolean    @default(true) @map("is_active")
+  abRatio   Decimal    @default(1.0) @map("ab_ratio") @db.Decimal
+  createdAt DateTime   @default(now()) @map("created_at")
+  updatedAt DateTime   @updatedAt @map("updated_at")
+
+  @@index([type, isActive])
+  @@map("prompt_templates")
+}
+
+model FollowupRule {
+  id                 String  @id @default(uuid())
+  priority           Int
+  enabled            Boolean @default(true)
+  correctnessMin     Decimal? @map("correctness_min") @db.Decimal
+  correctnessMax     Decimal? @map("correctness_max") @db.Decimal
+  depthLevels        Json?
+  completenessMin    Decimal? @map("completeness_min") @db.Decimal
+  completenessMax    Decimal? @map("completeness_max") @db.Decimal
+  expressionClarity  Json?   @map("expression_clarity")
+  phases             Json?
+  strategy           String
+  defaultTone        String? @map("default_tone")
+  instructionTemplate String @map("instruction_template") @db.Text
+  createdAt          DateTime @default(now()) @map("created_at")
+  updatedAt          DateTime @updatedAt @map("updated_at")
+
+  @@map("followup_rules")
+}
+
+model ToneRule {
+  id           String   @id @default(uuid())
+  priority     Int
+  enabled      Boolean  @default(true)
+  recentAvgMin Decimal? @map("recent_avg_min") @db.Decimal
+  recentAvgMax Decimal? @map("recent_avg_max") @db.Decimal
+  phase        Json?
+  tone         String
+  createdAt    DateTime @default(now()) @map("created_at")
+  updatedAt    DateTime @updatedAt @map("updated_at")
+
+  @@map("tone_rules")
+}
+
+model PhaseConfig {
+  id          String   @id @default(uuid())
+  name        String
+  displayName String   @map("display_name")
+  roundStart  Int      @map("round_start")
+  roundEnd    Int      @map("round_end")
+  difficulty  String?
+  instruction String?  @db.Text
+  sortOrder   Int      @default(0) @map("sort_order")
+  enabled     Boolean  @default(true)
+  createdAt   DateTime @default(now()) @map("created_at")
+  updatedAt   DateTime @updatedAt @map("updated_at")
+
+  @@map("phase_configs")
+}
+
+model InterviewModelConfig {
+  id               String   @id @default(uuid())
+  scene            String   @unique
+  model            String
+  temperature      Decimal  @default(0.7) @db.Decimal
+  maxTokens        Int      @default(4096) @map("max_tokens")
+  topP             Decimal  @default(0.9) @db.Decimal
+  frequencyPenalty Decimal  @default(0) @db.Decimal @map("frequency_penalty")
+  enabled          Boolean  @default(true)
+  updatedAt        DateTime @updatedAt @map("updated_at")
+
+  @@map("interview_model_configs")
+}
+
+model SystemConfig {
+  id          String   @id @default(uuid())
+  configKey   String   @unique @map("config_key")
+  configValue String   @map("config_value") @db.Text
+  description String?
+  updatedAt   DateTime @updatedAt @map("updated_at")
+
+  @@map("system_configs")
 }

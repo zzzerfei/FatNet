@@ -2,7 +2,9 @@ from langchain_openai import ChatOpenAI
 from langchain_core.language_models import BaseChatModel
 
 # LLM 请求超时（秒）：连接 + 首个 token 的总超时
-LLM_REQUEST_TIMEOUT = 30
+LLM_REQUEST_TIMEOUT = 60
+# 简历解析/分析等长耗时任务的超时
+LLM_LONG_TASK_TIMEOUT = 300
 
 
 class LLMFactory:
@@ -21,8 +23,10 @@ class LLMFactory:
         base_url: str,
         model_name: str,
         streaming: bool = True,
+        timeout: int | None = None,
     ) -> BaseChatModel:
         provider_lower = provider.lower()
+        effective_timeout = timeout or LLM_REQUEST_TIMEOUT
 
         # Anthropic 原生 API — 支持 reasoning/thinking 输出
         if provider_lower == "anthropic":
@@ -38,7 +42,7 @@ class LLMFactory:
                 model=model_name,
                 streaming=streaming,
                 temperature=0.7,
-                timeout=LLM_REQUEST_TIMEOUT,
+                timeout=effective_timeout,
                 # 启用 extended thinking 以获取 reasoning 输出
                 **({"thinking": {"type": "enabled", "budget_tokens": 10000}} if "claude" in model_name.lower() else {}),
             )
@@ -60,11 +64,15 @@ class LLMFactory:
             )
 
         # 默认：OpenAI 兼容协议（openai / deepseek / qwen / moonshot / zhipu 等）
+        import httpx
         return ChatOpenAI(
             api_key=api_key,
             base_url=base_url or None,
             model=model_name,
             streaming=streaming,
             temperature=0.7,
-            request_timeout=LLM_REQUEST_TIMEOUT,
+            request_timeout=effective_timeout,
+            http_async_client=httpx.AsyncClient(
+                timeout=httpx.Timeout(effective_timeout, connect=10.0),
+            ),
         )

@@ -8,9 +8,7 @@ export class MinioService {
   private client: Minio.Client | null = null;
   private bucket: string;
 
-  constructor(
-    @Inject(LoggerService) private readonly logger: LoggerService,
-  ) {
+  constructor(@Inject(LoggerService) private readonly logger: LoggerService) {
     this.bucket = config.MINIO_BUCKET ?? 'fatnet';
     if (config.MINIO_ENDPOINT) {
       this.client = new Minio.Client({
@@ -43,6 +41,22 @@ export class MinioService {
   async getSignedUrl(key: string, ttl: number = 3600): Promise<string> {
     if (!this.client) throw new Error('MinIO not configured');
     return this.client.presignedGetObject(this.bucket, key, ttl);
+  }
+
+  async download(key: string): Promise<Buffer> {
+    if (!this.client) throw new Error('MinIO not configured');
+    const stream = await this.client.getObject(this.bucket, key);
+    return new Promise<Buffer>((resolve, reject) => {
+      const chunks: Buffer[] = [];
+      stream.on('data', (chunk: Buffer) => chunks.push(chunk));
+      stream.on('end', () => resolve(Buffer.concat(chunks)));
+      stream.on('error', reject);
+    });
+  }
+
+  async delete(key: string): Promise<void> {
+    if (!this.client) throw new Error('MinIO not configured');
+    await this.client.removeObject(this.bucket, key);
   }
 
   /**

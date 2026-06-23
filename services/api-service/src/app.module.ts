@@ -10,6 +10,8 @@ import { VoiceModule } from './modules/voice/voice.module';
 import { AdminModule } from './modules/admin/admin.module';
 import { PublicModule } from './modules/public/public.module';
 import { UserModule } from './modules/user/user.module';
+import { ResumeModule } from './modules/resume/resume.module';
+import { InterviewModule } from './modules/interview/interview.module';
 import { HealthController } from './health.controller';
 
 @Module({
@@ -24,10 +26,10 @@ import { HealthController } from './health.controller';
     AdminModule,
     PublicModule,
     UserModule,
+    ResumeModule,
+    InterviewModule,
   ],
   controllers: [HealthController],
-  providers: [
-    { provide: APP_GUARD, useClass: ThrottlerGuard },
-  ],
+  providers: [{ provide: APP_GUARD, useClass: ThrottlerGuard }],
 })
 export class AppModule {}

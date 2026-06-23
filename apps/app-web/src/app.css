@@ -2,3 +2,118 @@
 
 @source "../../../packages/ui/src/**/*.{ts,tsx}";
 @source "../../../packages/chat-engine/src/**/*.{ts,tsx}";
+
+/* ===================================================================
+   Interview Module Design Tokens
+   Based on prototype designs in docs/原型/
+   =================================================================== */
+
+@theme {
+  /* ── Interview Primary Colors (from prototype) ── */
+  --color-interview-primary: #6C5CE7;
+  --color-interview-primary-light: #A29BFE;
+  --color-interview-success: #00B894;
+  --color-interview-success-light: #55EFC4;
+  --color-interview-warning: #FDCB6E;
+  --color-interview-danger: #FF7675;
+  --color-interview-info: #74B9FF;
+
+  /* ── Interview Surfaces ── */
+  --color-interview-bg: #F8F9FE;
+  --color-interview-card: #FFFFFF;
+  --color-interview-border: #E8E8F0;
+  --color-interview-text: #2D3436;
+  --color-interview-text-secondary: #636E72;
+  --color-interview-text-muted: #B2BEC3;
+
+  /* ── Interview Room Dark Theme ── */
+  --color-room-bg: #1A1A2E;
+  --color-room-card: #16213E;
+  --color-room-border: #2A2A4A;
+  --color-room-text: #EAEAEA;
+  --color-room-text-secondary: #7F8FA6;
+
+  /* ── Interview Shadows ── */
+  --shadow-interview-sm: 0 2px 8px rgba(108, 92, 231, 0.08);
+  --shadow-interview-md: 0 4px 16px rgba(108, 92, 231, 0.12);
+  --shadow-interview-lg: 0 8px 32px rgba(108, 92, 231, 0.16);
+
+  /* ── Interview Border Radius ── */
+  --radius-interview-sm: 8px;
+  --radius-interview-md: 12px;
+  --radius-interview-lg: 16px;
+  --radius-interview-xl: 24px;
+  --radius-interview-full: 9999px;
+}
+
+/* ── Interview Gradient Utilities ── */
+.interview-gradient {
+  background: linear-gradient(135deg, #6C5CE7, #A29BFE);
+}
+
+.interview-gradient-text {
+  background: linear-gradient(135deg, #6C5CE7, #A29BFE);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.interview-gradient-cta {
+  background: linear-gradient(135deg, #6C5CE7, #A29BFE);
+  color: #fff;
+  box-shadow: 0 2px 8px rgba(108, 92, 231, 0.25);
+}
+
+.interview-gradient-cta:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(108, 92, 231, 0.35);
+}
+
+/* ── Interview Page Transition (matches prototype pageIn) ── */
+@keyframes interview-page-in {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes pageIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slideUp {
+  from { transform: translateY(100%); }
+  to { transform: translateY(0); }
+}
+
+.interview-page-enter {
+  animation: interview-page-in 0.4s ease;
+}
+
+/* ── Interview Score Ring Animation ── */
+@keyframes score-ring-fill {
+  from { stroke-dashoffset: 264; }
+}
+
+.interview-score-ring {
+  animation: score-ring-fill 1.2s ease forwards;
+}
+
+/* ── Interview Recording Pulse ── */
+@keyframes recording-pulse {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.15); opacity: 0.7; }
+}
+
+.interview-recording-pulse {
+  animation: recording-pulse 1.5s ease-in-out infinite;
+}
+
+/* ── Interview Waveform Bars ── */
+@keyframes waveform-bar {
+  0%, 100% { height: 4px; }
+  50% { height: 20px; }
+}
+
+.interview-waveform-bar {
+  animation: waveform-bar 0.8s ease-in-out infinite;
+}

@@ -30,7 +30,7 @@ export function registerErrorHandler(handler: (ctx: ErrorHandlerContext) => void
 
 export const apiClient = axios.create({
   baseURL: '/api',
-  timeout: 30000,
+  timeout: 300000,
   headers: {
     'Content-Type': 'application/json',
   },
@@ -90,3 +90,78 @@ apiClient.interceptors.response.use(
     return Promise.reject(new Error(message));
   },
 );
+
+// ── SSE 客户端 ──
+
+export interface SSEOptions {
+  body?: unknown;
+  headers?: Record<string, string>;
+  signal?: AbortSignal;
+  onMessage: (data: string) => void;
+  onDone?: () => void;
+  onError?: (error: Error) => void;
+}
+
+/**
+ * SSE 流式请求客户端
+ *
+ * 使用 fetch + ReadableStream 解析 SSE 事件流。
+ * axios 不支持流式读取，因此直接使用 fetch（这是 SSE 场景下的合理选择）。
+ */
+export async function sse(url: string, options: SSEOptions): Promise<void> {
+  const { body, headers = {}, signal, onMessage, onDone, onError } = options;
+
+  const token = typeof window !== 'undefined' ? localStorage.getItem('token') || '' : '';
+
+  try {
+    const response = await fetch(url.startsWith('/') ? `/api${url}` : url, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        ...(token ? { Authorization: `Bearer ${token}` } : {}),
+        ...headers,
+      },
+      body: JSON.stringify(body),
+      signal,
+    });
+
+    if (!response.ok || !response.body) {
+      throw new Error(`SSE request failed: ${response.status}`);
+    }
+
+    const reader = response.body.getReader();
+    const decoder = new TextDecoder();
+    let buffer = '';
+
+    while (true) {
+      const { done, value } = await reader.read();
+      if (done) break;
+
+      buffer += decoder.decode(value, { stream: true });
+      const lines = buffer.split('\n');
+      buffer = lines.pop() || '';
+
+      for (const line of lines) {
+        if (line.startsWith('data: ')) {
+          const data = line.slice(6);
+          if (data === '[DONE]') continue;
+          onMessage(data);
+        }
+      }
+    }
+
+    // 处理剩余 buffer
+    if (buffer.startsWith('data: ') && buffer.slice(6) !== '[DONE]') {
+      onMessage(buffer.slice(6));
+    }
+
+    onDone?.();
+  } catch (err) {
+    if ((err as Error).name === 'AbortError') {
+      onDone?.();
+      return;
+    }
+    const error = err instanceof Error ? err : new Error(String(err));
+    onError?.(error);
+  }
+}
